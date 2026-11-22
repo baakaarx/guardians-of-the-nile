@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public static class EgyptPrefabReferenceRepair
 {
     private const string MainSceneName = "Main";
+    private static bool warnedIncompletePack;
 
     static EgyptPrefabReferenceRepair()
     {
@@ -30,13 +31,9 @@ public static class EgyptPrefabReferenceRepair
     [MenuItem("Guardians of Nile/Repair Egyptian Asset References")]
     private static void RepairOpenMainScene()
     {
-        if (EditorApplication.isPlaying)
-        {
-            AncientNileDefense playingGame = Object.FindFirstObjectByType<AncientNileDefense>();
-            if (playingGame != null && HasMissingReferences(playingGame))
-                EditorApplication.isPlaying = false;
-            return;
-        }
+        // The references are editor-only convenience fields. Never interrupt Play mode:
+        // AncientNileDefense has a procedural fallback when the optional pack is absent.
+        if (EditorApplication.isPlaying) return;
 
         AncientNileDefense game = Object.FindFirstObjectByType<AncientNileDefense>();
         if (game == null || game.gameObject.scene.name != MainSceneName) return;
@@ -55,41 +52,48 @@ public static class EgyptPrefabReferenceRepair
             "Assets/CGM_EgyptPack/Prefabs/Ground/CGM_ENV_GRD_rock4.prefab"
         };
 
+        // This art pack is optional and is not distributed with the project. If absent,
+        // leave the scene untouched; the game builds its own procedural environment.
+        if (!AssetDatabase.IsValidFolder("Assets/CGM_EgyptPack")) return;
+
         SerializedObject serializedGame = new SerializedObject(game);
-        bool changed = false;
+        var prefabs = new GameObject[paths.Length];
+        var properties = new SerializedProperty[fields.Length];
         for (int i = 0; i < fields.Length; i++)
         {
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(paths[i]);
-            SerializedProperty property = serializedGame.FindProperty(fields[i]);
-            if (prefab == null || property == null)
+            prefabs[i] = AssetDatabase.LoadAssetAtPath<GameObject>(paths[i]);
+            properties[i] = serializedGame.FindProperty(fields[i]);
+            if (properties[i] == null)
             {
-                Debug.LogError("Egypt asset reference could not be loaded: " + paths[i], game);
+                Debug.LogError("Egypt prefab field is missing from AncientNileDefense: " + fields[i], game);
                 return;
             }
-            if (property.objectReferenceValue != prefab)
+            if (prefabs[i] == null)
             {
-                property.objectReferenceValue = prefab;
-                changed = true;
+                if (!warnedIncompletePack)
+                {
+                    Debug.LogWarning("The optional CGM_EgyptPack is incomplete; keeping procedural scene fallback. Missing: " + paths[i], game);
+                    warnedIncompletePack = true;
+                }
+                return;
             }
         }
 
+        bool changed = false;
+        for (int i = 0; i < fields.Length; i++)
+        {
+            if (properties[i].objectReferenceValue != prefabs[i])
+            {
+                properties[i].objectReferenceValue = prefabs[i];
+                changed = true;
+            }
+        }
         if (!changed) return;
+
         serializedGame.ApplyModifiedPropertiesWithoutUndo();
         EditorSceneManager.MarkSceneDirty(game.gameObject.scene);
         EditorSceneManager.SaveScene(game.gameObject.scene);
         Debug.Log("Repaired and saved Egyptian asset references in Main scene.", game);
-    }
-
-    private static bool HasMissingReferences(AncientNileDefense game)
-    {
-        SerializedObject serializedGame = new SerializedObject(game);
-        string[] fields = { "palacePrefab", "fortressGatePrefab", "stairsPrefab", "obeliskPrefab", "palmPrefab", "brazierPrefab", "grassPrefab", "flowerPrefab", "rockPrefab" };
-        foreach (string field in fields)
-        {
-            SerializedProperty property = serializedGame.FindProperty(field);
-            if (property == null || property.objectReferenceValue == null) return true;
-        }
-        return false;
     }
 }
 
