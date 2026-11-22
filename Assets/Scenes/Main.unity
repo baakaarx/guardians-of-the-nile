@@ -166,4 +166,7 @@ MonoBehaviour:
   obeliskPrefab: {fileID: 1995219713434365842, guid: 65b1caed55ad1e14fa36c231ad984b33, type: 3}
   palmPrefab: {fileID: 7339548117671533039, guid: af8e6b66946959947b770510b7a2d082, type: 3}
   brazierPrefab: {fileID: 8755253179700537283, guid: 379721a16b1f5814eada2f6cef5cfb2c, type: 3}
+  grassPrefab: {fileID: 764831441521097749, guid: e074813ad3ea8e949be1653929555024, type: 3}
+  flowerPrefab: {fileID: 9201826470181558472, guid: 70c9f4d8ab11f9948a7e52ddc927ffd2, type: 3}
+  rockPrefab: {fileID: 6858094623769565596, guid: 946048f2a8e961d42985e902006b2942, type: 3}
 
