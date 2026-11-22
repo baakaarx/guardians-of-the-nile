@@ -20,7 +20,12 @@ public static class ConceptRenderer
     {
         ClearScene();
         GameObject root = new GameObject("Prototype renderer");
-        AncientNileDefense game = root.AddComponent<AncientNileDefense>();
+        System.Type gameType = System.Type.GetType("AncientNileDefense, Assembly-CSharp");
+        if (gameType == null)
+            throw new System.InvalidOperationException("AncientNileDefense was not found in Assembly-CSharp. Check that Assets/Scripts/AncientNileDefense.cs compiled.");
+        MonoBehaviour game = root.AddComponent(gameType) as MonoBehaviour;
+        if (game == null)
+            throw new System.InvalidOperationException("AncientNileDefense is not a MonoBehaviour.");
         Invoke(game, "BuildScene");
         Invoke(game, "ConfigureCamera");
         Invoke(game, "StartWave");
@@ -96,7 +101,7 @@ public static class ConceptRenderer
         RenderToPng(camera, Path.Combine(OutputDirectory, "Concept3D_Interior.png"));
     }
 
-    private static void Invoke(AncientNileDefense target, string method)
+    private static void Invoke(MonoBehaviour target, string method)
     {
         target.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(target, null);
     }
