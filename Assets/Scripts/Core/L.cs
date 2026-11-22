@@ -113,6 +113,11 @@ namespace Nile
             Add("ui.open", "فتح", "OPEN");
             Add("ui.select", "اختيار", "SELECT");
             Add("ui.pending", "بانتظار المكتبة", "AWAITING LIBRARY");
+            Add("TAB.city", "المدينة", "CITY");
+            Add("TAB.army", "الجيش", "ARMY");
+            Add("TAB.research", "الأبحاث", "RESEARCH");
+            Add("TAB.heroes", "الأبطال", "HEROES");
+            Add("TAB.quests", "المهام", "QUESTS");
 
             // ---- Resources ---------------------------------------------------
             Add("res.food", "غلال", "Grain");

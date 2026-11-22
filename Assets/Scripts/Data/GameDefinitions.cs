@@ -402,7 +402,10 @@ namespace Nile
         private static void AddQuest(List<QuestDef> target, string id, string key, BuildingType building, int level, long grain, long wood)
         {
             var quest = new QuestDef { id = id, titleKey = key, descriptionKey = key + ".desc", targetBuilding = building, targetLevel = level };
-            quest.reward.Add(new ResourceAmount(ResourceType.Grain, grain)); quest.reward.Add(new ResourceAmount(ResourceType.PalmWood, wood)); target.Add(quest);
+            quest.reward.Add(new ResourceAmount(ResourceType.Grain, grain));
+            quest.reward.Add(new ResourceAmount(ResourceType.PalmWood, wood));
+            quest.reward.Add(new ResourceAmount(ResourceType.Lapis, 20));
+            target.Add(quest);
         }
     }
 
