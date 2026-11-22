@@ -41,7 +41,7 @@ public static class EgyptPrefabReferenceRepair
         AncientNileDefense game = Object.FindFirstObjectByType<AncientNileDefense>();
         if (game == null || game.gameObject.scene.name != MainSceneName) return;
 
-        string[] fields = { "palacePrefab", "fortressGatePrefab", "stairsPrefab", "obeliskPrefab", "palmPrefab", "brazierPrefab" };
+        string[] fields = { "palacePrefab", "fortressGatePrefab", "stairsPrefab", "obeliskPrefab", "palmPrefab", "brazierPrefab", "grassPrefab", "flowerPrefab", "rockPrefab" };
         string[] paths =
         {
             "Assets/CGM_EgyptPack/Prefabs/Buildings/LVL_3/Present_House_LVL_3/CGM_ENV_BLD_LVL3_palace1.prefab",
@@ -49,7 +49,10 @@ public static class EgyptPrefabReferenceRepair
             "Assets/CGM_EgyptPack/Prefabs/Buildings/LVL_3/CGM_ENV_BLD_LVL3_stairs2.prefab",
             "Assets/CGM_EgyptPack/Prefabs/Buildings/LVL_3/Present_House_LVL_3/CGM_ENV_BLD_LVL3_sharp_pillar1.prefab",
             "Assets/CGM_EgyptPack/Prefabs/Vegetation/CGM_ENV_VEG_palm4.prefab",
-            "Assets/CGM_EgyptPack/Prefabs/Props/CGM_ENV_PRP_fire_bowl1.prefab"
+            "Assets/CGM_EgyptPack/Prefabs/Props/CGM_ENV_PRP_fire_bowl1.prefab",
+            "Assets/CGM_EgyptPack/Prefabs/Vegetation/CGM_ENV_VEG_grass5.prefab",
+            "Assets/CGM_EgyptPack/Prefabs/Vegetation/CGM_ENV_VEG_flower1.prefab",
+            "Assets/CGM_EgyptPack/Prefabs/Ground/CGM_ENV_GRD_rock4.prefab"
         };
 
         SerializedObject serializedGame = new SerializedObject(game);
@@ -80,7 +83,7 @@ public static class EgyptPrefabReferenceRepair
     private static bool HasMissingReferences(AncientNileDefense game)
     {
         SerializedObject serializedGame = new SerializedObject(game);
-        string[] fields = { "palacePrefab", "fortressGatePrefab", "stairsPrefab", "obeliskPrefab", "palmPrefab", "brazierPrefab" };
+        string[] fields = { "palacePrefab", "fortressGatePrefab", "stairsPrefab", "obeliskPrefab", "palmPrefab", "brazierPrefab", "grassPrefab", "flowerPrefab", "rockPrefab" };
         foreach (string field in fields)
         {
             SerializedProperty property = serializedGame.FindProperty(field);
