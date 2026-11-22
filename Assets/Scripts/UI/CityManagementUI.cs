@@ -15,7 +15,8 @@ namespace Nile
 
         private GameRuntime game;
         private Tab activeTab = Tab.City;
-        private bool panelOpen = true;
+        // Keep the city view clean on launch; open management on demand with CITY or B.
+        private bool panelOpen;
         private Vector2 scroll;
         private GUIStyle panelStyle;
         private GUIStyle cardStyle;
@@ -74,6 +75,13 @@ namespace Nile
 
         private void DrawTopBar(float screenWidth)
         {
+            if (!panelOpen)
+            {
+                if (GUI.Button(new Rect(screenWidth - 124f, 16f, 108f, 42f), L.Get("ui.city") + " [B]", buttonStyle))
+                    panelOpen = true;
+                return;
+            }
+
             float barWidth = Mathf.Min(870f, screenWidth - 32f);
             float x = screenWidth - barWidth - 16f;
             GUI.Box(new Rect(x, 14f, barWidth, 58f), GUIContent.none, panelStyle);
@@ -88,10 +96,8 @@ namespace Nile
             }
             if (GUI.Button(new Rect(x + barWidth - 105f, 21f, 48f, 42f), L.Get("ui.language"), buttonStyle))
                 game.SetLanguage(L.Current == Language.Arabic ? Language.English : Language.Arabic);
-            string cityLabel = panelOpen ? L.Get("ui.close") : "CITY  [B]";
-            if (GUI.Button(new Rect(x + barWidth - 54f, 21f, 44f, 42f), panelOpen ? "×" : "▤", buttonStyle))
-                panelOpen = !panelOpen;
-            GUI.Label(new Rect(x + barWidth - 240f, 75f, 220f, 26f), cityLabel, smallStyle);
+            if (GUI.Button(new Rect(x + barWidth - 54f, 21f, 44f, 42f), "×", buttonStyle))
+                panelOpen = false;
         }
 
         private void DrawPanel(float screenWidth, float screenHeight)

@@ -23,6 +23,7 @@ public sealed class AncientNileDefense : MonoBehaviour
     private bool gameOver;
     private Transform temple;
     private Transform archerTower;
+    private bool usingAssetEnvironment;
     [SerializeField] private GameObject palacePrefab;
     [SerializeField] private GameObject fortressGatePrefab;
     [SerializeField] private GameObject stairsPrefab;
@@ -48,7 +49,7 @@ public sealed class AncientNileDefense : MonoBehaviour
     {
         BuildScene();
         ConfigureCamera();
-        StartWave();
+        // Let the player inspect and manage the city before launching the first raid.
     }
 
     private void Update()
@@ -77,20 +78,34 @@ public sealed class AncientNileDefense : MonoBehaviour
 
     private void BuildScene()
     {
-        RenderSettings.ambientLight = new Color(0.64f, 0.67f, 0.68f);
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
+        RenderSettings.ambientLight = new Color(0.68f, 0.65f, 0.58f);
+        RenderSettings.ambientSkyColor = new Color(0.56f, 0.69f, 0.82f);
+        RenderSettings.ambientEquatorColor = new Color(0.68f, 0.59f, 0.46f);
+        RenderSettings.ambientGroundColor = new Color(0.31f, 0.26f, 0.2f);
         RenderSettings.fog = true;
         RenderSettings.fogColor = new Color(0.56f, 0.65f, 0.68f);
-        RenderSettings.fogDensity = 0.0025f;
+        RenderSettings.fogDensity = 0.0018f;
 
         GameObject sun = new GameObject("Late afternoon sun");
         Light sunlight = sun.AddComponent<Light>();
         sunlight.type = LightType.Directional;
         sunlight.color = new Color(1f, 0.88f, 0.72f);
-        sunlight.intensity = 1.15f;
+        sunlight.intensity = 1.3f;
+        sunlight.shadowStrength = 0.58f;
         sunlight.shadows = LightShadows.Soft;
         sun.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
 
-        if (BuildEgyptAssetEnvironment()) return;
+        GameObject fill = new GameObject("Nile sky fill");
+        Light fillLight = fill.AddComponent<Light>();
+        fillLight.type = LightType.Directional;
+        fillLight.color = new Color(0.68f, 0.79f, 1f);
+        fillLight.intensity = 0.28f;
+        fillLight.shadows = LightShadows.None;
+        fill.transform.rotation = Quaternion.Euler(28f, 148f, 0f);
+
+        usingAssetEnvironment = BuildEgyptAssetEnvironment();
+        if (usingAssetEnvironment) return;
 
         CreateBlock("Sandy battlefield", PrimitiveType.Plane, new Vector3(0f, -0.25f, 5f), new Vector3(5.5f, 1f, 6.8f), new Color(0.57f, 0.47f, 0.34f));
         CreateBlock("Nile channel", PrimitiveType.Cube, new Vector3(-15f, -0.05f, 5f), new Vector3(5f, 0.12f, 42f), new Color(0.08f, 0.35f, 0.43f));
@@ -346,9 +361,13 @@ public sealed class AncientNileDefense : MonoBehaviour
             camera = cameraObject.AddComponent<Camera>();
         }
         camera.orthographic = true;
-        camera.orthographicSize = 29f;
-        camera.transform.position = new Vector3(36f, 48f, -36f);
-        camera.transform.LookAt(new Vector3(0f, 0.5f, 0f));
+        // Frame the actual settlement, not the unused edges of the terrain plane.
+        // The asset-backed city covers a wider area than the compact procedural fallback.
+        camera.orthographicSize = usingAssetEnvironment ? 24f : 22f;
+        camera.transform.position = usingAssetEnvironment
+            ? new Vector3(30f, 42f, -30f)
+            : new Vector3(26f, 36f, -26f);
+        camera.transform.LookAt(usingAssetEnvironment ? new Vector3(0f, 0.5f, 0f) : new Vector3(0f, 0.5f, 2f));
         camera.backgroundColor = new Color(0.48f, 0.56f, 0.58f);
         camera.nearClipPlane = 0.1f;
         camera.farClipPlane = 180f;
@@ -472,23 +491,27 @@ public sealed class AncientNileDefense : MonoBehaviour
     {
         EnsureStyles();
         GUI.Box(new Rect(16, 16, 370, 142), GUIContent.none, panelStyle);
-        GUI.Label(new Rect(30, 22, 340, 34), "GUARDIANS OF THE NILE", titleStyle);
-        GUI.Label(new Rect(30, 60, 340, 25), "GOLD  " + gold + "     STONE  " + stone, textStyle);
-        GUI.Label(new Rect(30, 88, 340, 25), "WAVE  " + Mathf.Max(1, wave) + (waveActive ? "   •   UNDER ATTACK" : "   •   READY"), textStyle);
-        GUI.Label(new Rect(30, 116, 340, 25), "COMMAND PALACE  " + templeHealth + " / " + templeMaxHealth + "     GUARD  LV " + archerLevel, textStyle);
+        GUI.Label(new Rect(30, 22, 340, 34), Nile.L.Get("game.title"), titleStyle);
+        GUI.Label(new Rect(30, 60, 340, 25), Nile.L.Get("hud.gold") + "  " + gold + "     " + Nile.L.Get("hud.stone") + "  " + stone, textStyle);
+        GUI.Label(new Rect(30, 88, 340, 25), Nile.L.Get("hud.wave") + "  " + Mathf.Max(1, wave) + "   •   " + Nile.L.Get(waveActive ? "hud.raidActive" : "hud.ready"), textStyle);
+        GUI.Label(new Rect(30, 116, 340, 25), Nile.L.Get("hud.palace") + "  " + templeHealth + " / " + templeMaxHealth + "     " + Nile.L.Get("hud.guard") + "  LV " + archerLevel, textStyle);
 
         float y = Screen.height - 64f;
         float margin = 18f;
         float gap = 10f;
         float width = Mathf.Max(130f, (Screen.width - margin * 2f - gap * 2f) / 3f);
-        if (GUI.Button(new Rect(margin, y, width, 46), waveActive ? "RAID IN PROGRESS" : "START RAID", buttonStyle) && !waveActive) StartWave();
-        if (GUI.Button(new Rect(margin + width + gap, y, width, 46), "UPGRADE ARCHERS", buttonStyle)) UpgradeArchers();
-        if (GUI.Button(new Rect(margin + (width + gap) * 2f, y, width, 46), "UPGRADE PALACE", buttonStyle)) UpgradeTemple();
+        if (GUI.Button(new Rect(margin, y, width, 46), Nile.L.Get(waveActive ? "hud.raidActive" : "hud.startRaid"), buttonStyle) && !waveActive) StartWave();
+        if (GUI.Button(new Rect(margin + width + gap, y, width, 46), Nile.L.Get("hud.upgradeArchers"), buttonStyle)) UpgradeArchers();
+        if (GUI.Button(new Rect(margin + (width + gap) * 2f, y, width, 46), Nile.L.Get("hud.upgradePalace"), buttonStyle)) UpgradeTemple();
 
         if (gameOver)
-            GUI.Box(new Rect(Screen.width / 2f - 180f, Screen.height / 2f - 50f, 360f, 100f), "THE COMMAND PALACE HAS FALLEN\nUpgrade your defenses and try again.", panelStyle);
+        {
+            GUI.Box(new Rect(Screen.width / 2f - 180f, Screen.height / 2f - 50f, 360f, 100f), GUIContent.none, panelStyle);
+            GUI.Label(new Rect(Screen.width / 2f - 165f, Screen.height / 2f - 39f, 330f, 32f), Nile.L.Get("hud.gameOver"), titleStyle);
+            GUI.Label(new Rect(Screen.width / 2f - 165f, Screen.height / 2f - 5f, 330f, 40f), Nile.L.Get("hud.gameOverHint"), textStyle);
+        }
         else if (wave > 0 && !waveActive)
-            GUI.Label(new Rect(Screen.width - 300, 24, 280, 36), "WAVE CLEARED  •  SUPPLIES ARRIVED", textStyle);
+            GUI.Label(new Rect(Screen.width - 300, 24, 280, 36), Nile.L.Get("hud.waveCleared") + "  •  " + Nile.L.Get("hud.suppliesArrived"), textStyle);
     }
 
     private void EnsureStyles()
