@@ -158,10 +158,12 @@ namespace Nile
             if (def == null || BuildingLevel(def.trainingBuilding) <= 0) return Fail("msg.needBuilding");
             TroopSave troop = FindTroop(type);
             TroopLevelDef level = def.GetTier(tier);
-            if (level == null || tier > BuildingLevel(BuildingType.AnubisBarracks)) return Fail("msg.needBuilding");
+            if (level == null || tier > BuildingLevel(def.trainingBuilding)) return Fail("msg.needBuilding");
+            if (troop == null) return Fail("msg.needBuilding");
             if (troop.trainingCount > 0) return Fail("msg.busy");
             long capacity = CurrentTroopCapacity();
-            if (TotalTroops() + count * def.capacity > capacity) return Fail("msg.populationFull");
+            long usedCapacity = TotalTroops();
+            if (usedCapacity >= capacity || count > (capacity - usedCapacity) / Math.Max(1, def.capacity)) return Fail("msg.populationFull");
             var costs = MultiplyCosts(level.cost, count);
             if (!Wallet.TrySpend(costs)) return Fail("res.notEnough");
             troop.tier = Math.Max(troop.tier, tier);
@@ -191,11 +193,19 @@ namespace Nile
             HeroDef def = GameDefinitions.Hero(id);
             HeroSave hero = FindHero(id);
             if (def == null || hero == null || hero.recruited) return false;
-            int roster = 0;
-            foreach (HeroSave h in State.heroes) if (h != null && h.recruited) roster++;
-            if (roster >= HeroLevelCap / 5) return Fail("hero.capReached");
             if (hero.shards < (def.rarity == HeroRarity.S ? 100 : def.rarity == HeroRarity.A ? 60 : 30)) return Fail("res.notEnough");
             hero.shards -= def.rarity == HeroRarity.S ? 100 : def.rarity == HeroRarity.A ? 60 : 30;
+            hero.recruited = true;
+            Changed(); SaveGame(); return true;
+        }
+
+        public bool TrySummonHero(string id)
+        {
+            HeroDef def = GameDefinitions.Hero(id);
+            HeroSave hero = FindHero(id);
+            if (def == null || hero == null || hero.recruited) return false;
+            long lapisCost = def.rarity == HeroRarity.S ? 300 : def.rarity == HeroRarity.A ? 150 : 50;
+            if (!Wallet.TrySpend(new List<ResourceAmount> { new ResourceAmount(ResourceType.Lapis, lapisCost) })) return Fail("res.notEnough");
             hero.recruited = true;
             Changed(); SaveGame(); return true;
         }

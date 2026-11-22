@@ -11,6 +11,7 @@ namespace Nile
             if (GameRuntime.Instance != null) return;
             var root = new GameObject("Nile Game Runtime");
             root.AddComponent<GameRuntime>();
+            root.AddComponent<CityManagementUI>();
         }
     }
 }
