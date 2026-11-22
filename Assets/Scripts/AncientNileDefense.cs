@@ -23,6 +23,12 @@ public sealed class AncientNileDefense : MonoBehaviour
     private bool gameOver;
     private Transform temple;
     private Transform archerTower;
+    [SerializeField] private GameObject palacePrefab;
+    [SerializeField] private GameObject fortressGatePrefab;
+    [SerializeField] private GameObject stairsPrefab;
+    [SerializeField] private GameObject obeliskPrefab;
+    [SerializeField] private GameObject palmPrefab;
+    [SerializeField] private GameObject brazierPrefab;
     private GUIStyle titleStyle;
     private GUIStyle textStyle;
     private GUIStyle buttonStyle;
@@ -80,6 +86,8 @@ public sealed class AncientNileDefense : MonoBehaviour
         sunlight.intensity = 1.15f;
         sunlight.shadows = LightShadows.Soft;
         sun.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
+
+        if (BuildEgyptAssetEnvironment()) return;
 
         CreateBlock("Sandy battlefield", PrimitiveType.Plane, new Vector3(0f, -0.25f, 5f), new Vector3(5.5f, 1f, 6.8f), new Color(0.57f, 0.47f, 0.34f));
         CreateBlock("Nile channel", PrimitiveType.Cube, new Vector3(-15f, -0.05f, 5f), new Vector3(5f, 0.12f, 42f), new Color(0.08f, 0.35f, 0.43f));
@@ -154,6 +162,87 @@ public sealed class AncientNileDefense : MonoBehaviour
                 new Vector3(x, 0.18f, z), new Vector3(0.35f + (i % 3) * 0.13f, 0.28f, 0.3f + (i % 2) * 0.12f),
                 i % 2 == 0 ? new Color(0.47f, 0.39f, 0.29f) : new Color(0.68f, 0.55f, 0.39f));
         }
+    }
+
+    private bool BuildEgyptAssetEnvironment()
+    {
+        if (palacePrefab == null || fortressGatePrefab == null || stairsPrefab == null ||
+            obeliskPrefab == null || palmPrefab == null || brazierPrefab == null) return false;
+
+        CreateBlock("Desert arena", PrimitiveType.Plane, new Vector3(0f, -0.22f, 4f),
+            new Vector3(8f, 1f, 10f), new Color(0.63f, 0.52f, 0.38f));
+        CreateBlock("Nile water", PrimitiveType.Cube, new Vector3(-29f, -0.08f, 4f),
+            new Vector3(12f, 0.16f, 100f), new Color(0.035f, 0.28f, 0.36f));
+
+        GameObject palace = PlaceFitted(palacePrefab, "Nile Temple", new Vector3(0f, 0f, -4f),
+            new Vector3(13f, 10f, 10f), 180f);
+        if (palace == null) return false;
+        temple = palace.transform;
+
+        PlaceFitted(stairsPrefab, "Temple Processional Stair", new Vector3(0f, 0f, 3.1f),
+            new Vector3(9f, 2.5f, 5f), 180f);
+        PlaceFitted(fortressGatePrefab, "Outer Temple Gate", new Vector3(0f, 0f, 8.2f),
+            new Vector3(16f, 6.5f, 3.5f), 180f);
+
+        for (int side = -1; side <= 1; side += 2)
+        {
+            PlaceFitted(obeliskPrefab, "Royal Obelisk", new Vector3(side * 9f, 0f, -0.5f),
+                new Vector3(2.6f, 8.5f, 2.6f));
+            PlaceFitted(palmPrefab, "Date Palm", new Vector3(side * 15f, 0f, -6f),
+                new Vector3(5f, 10f, 5f));
+            PlaceFitted(palmPrefab, "Date Palm", new Vector3(side * 15f, 0f, 7f),
+                new Vector3(5f, 10f, 5f));
+            PlaceFitted(brazierPrefab, "Temple Brazier", new Vector3(side * 5.6f, 0f, 4.7f),
+                new Vector3(1.6f, 2.8f, 1.6f));
+        }
+
+        // A simple archer perch keeps the existing defense logic connected to the asset-built level.
+        GameObject perch = CreateBlock("Archer Tower Target", PrimitiveType.Cylinder,
+            new Vector3(6.1f, 1.7f, -1.8f), new Vector3(1.15f, 1.7f, 1.15f), new Color(0.54f, 0.39f, 0.25f));
+        archerTower = perch.transform;
+        CreateBlock("Archer Tower Platform", PrimitiveType.Cylinder,
+            new Vector3(6.1f, 3.5f, -1.8f), new Vector3(1.55f, 0.25f, 1.55f), new Color(0.79f, 0.62f, 0.38f));
+        RenderSettings.fog = true;
+        RenderSettings.fogColor = new Color(0.68f, 0.70f, 0.66f);
+        RenderSettings.fogDensity = 0.0018f;
+        return true;
+    }
+
+    private GameObject PlaceFitted(GameObject prefab, string objectName, Vector3 basePosition, Vector3 targetSize, float yaw = 0f)
+    {
+        if (prefab == null) return null;
+        GameObject instance = Instantiate(prefab);
+        instance.name = objectName;
+        instance.transform.position = Vector3.zero;
+        instance.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+        Bounds bounds;
+        if (!TryGetBounds(instance, out bounds))
+        {
+            Destroy(instance);
+            return null;
+        }
+
+        float scaleX = bounds.size.x > 0.001f ? targetSize.x / bounds.size.x : 1f;
+        float scaleY = bounds.size.y > 0.001f ? targetSize.y / bounds.size.y : 1f;
+        float scaleZ = bounds.size.z > 0.001f ? targetSize.z / bounds.size.z : 1f;
+        float scale = Mathf.Min(scaleX, Mathf.Min(scaleY, scaleZ));
+        instance.transform.localScale = Vector3.one * scale;
+        if (!TryGetBounds(instance, out bounds)) return instance;
+        instance.transform.position += basePosition - new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+        return instance;
+    }
+
+    private bool TryGetBounds(GameObject root, out Bounds bounds)
+    {
+        Renderer[] renderers = root.GetComponentsInChildren<Renderer>();
+        if (renderers.Length == 0)
+        {
+            bounds = new Bounds(root.transform.position, Vector3.zero);
+            return false;
+        }
+        bounds = renderers[0].bounds;
+        for (int i = 1; i < renderers.Length; i++) bounds.Encapsulate(renderers[i].bounds);
+        return true;
     }
 
     private void CreatePalm(Vector3 position, float scale)
