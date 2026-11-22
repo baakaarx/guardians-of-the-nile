@@ -160,10 +160,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a4c2e9d1a4b4e73a71ca9d231a9b621, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  palacePrefab: {fileID: 100100000, guid: e25dab7a1416d6f4d8d28590efd9f7d7, type: 3}
-  fortressGatePrefab: {fileID: 100100000, guid: 6eb189b076a5aa641b548dfda25f25b5, type: 3}
-  stairsPrefab: {fileID: 100100000, guid: 23a208ac5bd4994428c30270e995a834, type: 3}
-  obeliskPrefab: {fileID: 100100000, guid: 65b1caed55ad1e14fa36c231ad984b33, type: 3}
-  palmPrefab: {fileID: 100100000, guid: af8e6b66946959947b770510b7a2d082, type: 3}
-  brazierPrefab: {fileID: 100100000, guid: 379721a16b1f5814eada2f6cef5cfb2c, type: 3}
+  palacePrefab: {fileID: 6466274762841182918, guid: e25dab7a1416d6f4d8d28590efd9f7d7, type: 3}
+  fortressGatePrefab: {fileID: 8279298512177226906, guid: 6eb189b076a5aa641b548dfda25f25b5, type: 3}
+  stairsPrefab: {fileID: 5043983179136504723, guid: 23a208ac5bd4994428c30270e995a834, type: 3}
+  obeliskPrefab: {fileID: 1995219713434365842, guid: 65b1caed55ad1e14fa36c231ad984b33, type: 3}
+  palmPrefab: {fileID: 7339548117671533039, guid: af8e6b66946959947b770510b7a2d082, type: 3}
+  brazierPrefab: {fileID: 8755253179700537283, guid: 379721a16b1f5814eada2f6cef5cfb2c, type: 3}
 
