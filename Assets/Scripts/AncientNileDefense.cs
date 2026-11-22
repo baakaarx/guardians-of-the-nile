@@ -29,6 +29,9 @@ public sealed class AncientNileDefense : MonoBehaviour
     [SerializeField] private GameObject obeliskPrefab;
     [SerializeField] private GameObject palmPrefab;
     [SerializeField] private GameObject brazierPrefab;
+    [SerializeField] private GameObject grassPrefab;
+    [SerializeField] private GameObject flowerPrefab;
+    [SerializeField] private GameObject rockPrefab;
     private GUIStyle titleStyle;
     private GUIStyle textStyle;
     private GUIStyle buttonStyle;
@@ -37,7 +40,7 @@ public sealed class AncientNileDefense : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void EnsurePrototypeIsPresent()
     {
-        if (FindObjectOfType<AncientNileDefense>() != null) return;
+        if (FindFirstObjectByType<AncientNileDefense>() != null) return;
         new GameObject("Ancient Nile Defense").AddComponent<AncientNileDefense>();
     }
 
@@ -167,44 +170,92 @@ public sealed class AncientNileDefense : MonoBehaviour
     private bool BuildEgyptAssetEnvironment()
     {
         if (palacePrefab == null || fortressGatePrefab == null || stairsPrefab == null ||
-            obeliskPrefab == null || palmPrefab == null || brazierPrefab == null) return false;
+            obeliskPrefab == null || palmPrefab == null || brazierPrefab == null ||
+            grassPrefab == null || flowerPrefab == null || rockPrefab == null) return false;
 
-        CreateBlock("Desert arena", PrimitiveType.Plane, new Vector3(0f, -0.22f, 4f),
-            new Vector3(8f, 1f, 10f), new Color(0.63f, 0.52f, 0.38f));
-        CreateBlock("Nile water", PrimitiveType.Cube, new Vector3(-29f, -0.08f, 4f),
-            new Vector3(12f, 0.16f, 100f), new Color(0.035f, 0.28f, 0.36f));
+        RenderSettings.fog = true;
+        RenderSettings.fogColor = new Color(0.54f, 0.59f, 0.59f);
+        RenderSettings.fogDensity = 0.0011f;
+        RenderSettings.ambientLight = new Color(0.69f, 0.72f, 0.69f);
 
-        GameObject palace = PlaceFitted(palacePrefab, "Nile Temple", new Vector3(0f, 0f, -4f),
-            new Vector3(13f, 10f, 10f), 180f);
-        if (palace == null) return false;
-        temple = palace.transform;
+        // Wide, isometric settlement map with a central command palace and ring roads.
+        CreateBlock("Nile Delta Grassland", PrimitiveType.Plane, Vector3.zero,
+            new Vector3(7.5f, 1f, 7.5f), new Color(0.39f, 0.45f, 0.31f));
+        CreateBlock("Nile canal", PrimitiveType.Cube, new Vector3(-30f, 0.025f, 0f),
+            new Vector3(8f, 0.16f, 80f), new Color(0.035f, 0.29f, 0.37f));
+        CreateBlock("Canal bank", PrimitiveType.Cube, new Vector3(-25.5f, 0.06f, 0f),
+            new Vector3(1.2f, 0.22f, 80f), new Color(0.55f, 0.52f, 0.33f));
 
-        PlaceFitted(stairsPrefab, "Temple Processional Stair", new Vector3(0f, 0f, 3.1f),
-            new Vector3(9f, 2.5f, 5f), 180f);
-        PlaceFitted(fortressGatePrefab, "Outer Temple Gate", new Vector3(0f, 0f, 8.2f),
-            new Vector3(16f, 6.5f, 3.5f), 180f);
-
+        Color road = new Color(0.35f, 0.32f, 0.26f);
         for (int side = -1; side <= 1; side += 2)
         {
-            PlaceFitted(obeliskPrefab, "Royal Obelisk", new Vector3(side * 9f, 0f, -0.5f),
-                new Vector3(2.6f, 8.5f, 2.6f));
-            PlaceFitted(palmPrefab, "Date Palm", new Vector3(side * 15f, 0f, -6f),
-                new Vector3(5f, 10f, 5f));
-            PlaceFitted(palmPrefab, "Date Palm", new Vector3(side * 15f, 0f, 7f),
-                new Vector3(5f, 10f, 5f));
-            PlaceFitted(brazierPrefab, "Temple Brazier", new Vector3(side * 5.6f, 0f, 4.7f),
-                new Vector3(1.6f, 2.8f, 1.6f));
+            CreateBlock("Main avenue", PrimitiveType.Cube, new Vector3(side * 6.2f, 0.055f, 0f),
+                new Vector3(2.5f, 0.11f, 46f), road);
+            CreateBlock("Cross avenue", PrimitiveType.Cube, new Vector3(0f, 0.055f, side * 6.2f),
+                new Vector3(46f, 0.11f, 2.5f), road);
+            CreateBlock("Avenue curb", PrimitiveType.Cube, new Vector3(side * 7.65f, 0.065f, 0f),
+                new Vector3(0.22f, 0.16f, 46f), new Color(0.70f, 0.58f, 0.39f));
+            CreateBlock("Avenue curb", PrimitiveType.Cube, new Vector3(0f, 0.065f, side * 7.65f),
+                new Vector3(46f, 0.16f, 0.22f), new Color(0.70f, 0.58f, 0.39f));
         }
 
-        // A simple archer perch keeps the existing defense logic connected to the asset-built level.
-        GameObject perch = CreateBlock("Archer Tower Target", PrimitiveType.Cylinder,
-            new Vector3(6.1f, 1.7f, -1.8f), new Vector3(1.15f, 1.7f, 1.15f), new Color(0.54f, 0.39f, 0.25f));
-        archerTower = perch.transform;
-        CreateBlock("Archer Tower Platform", PrimitiveType.Cylinder,
-            new Vector3(6.1f, 3.5f, -1.8f), new Vector3(1.55f, 0.25f, 1.55f), new Color(0.79f, 0.62f, 0.38f));
-        RenderSettings.fog = true;
-        RenderSettings.fogColor = new Color(0.68f, 0.70f, 0.66f);
-        RenderSettings.fogDensity = 0.0018f;
+        GameObject palace = PlaceFitted(palacePrefab, "Nile Command Palace", new Vector3(0f, 0f, 0f),
+            new Vector3(8.5f, 7f, 8.5f), 135f);
+        if (palace == null) return false;
+        temple = palace.transform;
+        PlaceFitted(stairsPrefab, "Palace approach", new Vector3(0f, 0f, 4.5f), new Vector3(7f, 1.5f, 3f), 135f);
+
+        // The surrounding districts make the view read as a living base, not a lone monument.
+        Vector3[] districtBuildings =
+        {
+            new Vector3(-12f, 0f, -12f), new Vector3(-12f, 0f, 0f), new Vector3(-12f, 0f, 12f),
+            new Vector3(12f, 0f, -12f), new Vector3(12f, 0f, 0f), new Vector3(12f, 0f, 12f),
+            new Vector3(0f, 0f, -13f), new Vector3(0f, 0f, 13f)
+        };
+        for (int i = 0; i < districtBuildings.Length; i++)
+        {
+            float yaw = (i % 2 == 0) ? 135f : 45f;
+            GameObject districtPrefab = i % 3 == 1 ? fortressGatePrefab : palacePrefab;
+            PlaceFitted(districtPrefab, i < 4 ? "Nile Granary" : "Nile Workshop",
+                districtBuildings[i], new Vector3(5.6f, 4.9f, 5.6f), yaw);
+        }
+
+        // Gatehouse modules mark the settlement edge and the archer's firing position.
+        GameObject archer = PlaceFitted(fortressGatePrefab, "Royal Guard Tower",
+            new Vector3(4.2f, 0f, -3.2f), new Vector3(4.5f, 5.2f, 4.5f), 135f);
+        archerTower = archer != null ? archer.transform : palace.transform;
+        for (int side = -1; side <= 1; side += 2)
+        {
+            PlaceFitted(fortressGatePrefab, "Settlement Gatehouse", new Vector3(side * 20f, 0f, 0f),
+                new Vector3(5f, 5.5f, 5f), side < 0 ? 90f : -90f);
+            PlaceFitted(fortressGatePrefab, "Settlement Gatehouse", new Vector3(0f, 0f, side * 20f),
+                new Vector3(5f, 5.5f, 5f), side < 0 ? 180f : 0f);
+            PlaceFitted(obeliskPrefab, "District Obelisk", new Vector3(side * 18f, 0f, side * 18f),
+                new Vector3(2.4f, 7f, 2.4f));
+            PlaceFitted(palmPrefab, "Date Palm", new Vector3(side * 24f, 0f, -21f), new Vector3(5f, 8f, 5f));
+            PlaceFitted(palmPrefab, "Date Palm", new Vector3(side * 24f, 0f, 21f), new Vector3(5f, 8f, 5f));
+            PlaceFitted(brazierPrefab, "Royal Brazier", new Vector3(side * 4.8f, 0f, 3.3f),
+                new Vector3(1.3f, 2f, 1.3f));
+        }
+
+        // Small oasis details and greenery break up the open buildable plots.
+        for (int i = 0; i < 26; i++)
+        {
+            float x = -27f + (i * 11.7f % 54f);
+            float z = -28f + (i * 17.3f % 56f);
+            if (Mathf.Abs(x) < 17f && Mathf.Abs(z) < 17f) continue;
+            GameObject plant = PlaceFitted(i % 3 == 0 ? flowerPrefab : grassPrefab,
+                "Oasis greenery", new Vector3(x, 0f, z), new Vector3(1.4f, 1.8f, 1.4f), i * 37f);
+            if (plant != null) plant.transform.localScale *= 0.85f + (i % 4) * 0.08f;
+        }
+        for (int i = 0; i < 18; i++)
+        {
+            float x = -26f + (i * 13.1f % 52f);
+            float z = -27f + (i * 19.7f % 54f);
+            if (Mathf.Abs(x) < 18f && Mathf.Abs(z) < 18f) continue;
+            PlaceFitted(rockPrefab, "Delta sandstone", new Vector3(x, 0f, z),
+                new Vector3(1.2f, 0.8f, 1.2f), i * 23f);
+        }
         return true;
     }
 
@@ -295,10 +346,10 @@ public sealed class AncientNileDefense : MonoBehaviour
             camera = cameraObject.AddComponent<Camera>();
         }
         camera.orthographic = true;
-        camera.orthographicSize = 11f;
-        camera.transform.position = new Vector3(0f, 24f, -23f);
-        camera.transform.LookAt(new Vector3(0f, 1.1f, 3f));
-        camera.backgroundColor = new Color(0.56f, 0.65f, 0.68f);
+        camera.orthographicSize = 29f;
+        camera.transform.position = new Vector3(36f, 48f, -36f);
+        camera.transform.LookAt(new Vector3(0f, 0.5f, 0f));
+        camera.backgroundColor = new Color(0.48f, 0.56f, 0.58f);
         camera.nearClipPlane = 0.1f;
         camera.farClipPlane = 180f;
     }
