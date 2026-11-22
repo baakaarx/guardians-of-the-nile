@@ -150,7 +150,7 @@ public sealed class AncientNileDefense : MonoBehaviour
             float x = -10.5f + (i * 7.13f % 21f);
             float z = -10f + (i * 5.37f % 33f);
             if (Mathf.Abs(x) < 7.7f && z < 8f) continue;
-            CreateBlock("Desert sandstone boulder", PrimitiveType.Dodecahedron,
+            CreateBlock("Desert sandstone boulder", PrimitiveType.Sphere,
                 new Vector3(x, 0.18f, z), new Vector3(0.35f + (i % 3) * 0.13f, 0.28f, 0.3f + (i % 2) * 0.12f),
                 i % 2 == 0 ? new Color(0.47f, 0.39f, 0.29f) : new Color(0.68f, 0.55f, 0.39f));
         }
