@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Playable, asset-free first prototype for an Egyptian-inspired base-defense game.
-/// Create an empty scene, add an empty GameObject, and attach this component.
+/// Playable Egyptian base-defense prototype with an isometric settlement view.
+/// Uses the optional Egypt asset pack when its prefab references are assigned.
 /// </summary>
 public sealed class AncientNileDefense : MonoBehaviour
 {
@@ -475,18 +475,18 @@ public sealed class AncientNileDefense : MonoBehaviour
         GUI.Label(new Rect(30, 22, 340, 34), "GUARDIANS OF THE NILE", titleStyle);
         GUI.Label(new Rect(30, 60, 340, 25), "GOLD  " + gold + "     STONE  " + stone, textStyle);
         GUI.Label(new Rect(30, 88, 340, 25), "WAVE  " + Mathf.Max(1, wave) + (waveActive ? "   •   UNDER ATTACK" : "   •   READY"), textStyle);
-        GUI.Label(new Rect(30, 116, 340, 25), "TEMPLE  " + templeHealth + " / " + templeMaxHealth + "     ARCHERS  LV " + archerLevel, textStyle);
+        GUI.Label(new Rect(30, 116, 340, 25), "COMMAND PALACE  " + templeHealth + " / " + templeMaxHealth + "     GUARD  LV " + archerLevel, textStyle);
 
         float y = Screen.height - 64f;
         float margin = 18f;
         float gap = 10f;
         float width = Mathf.Max(130f, (Screen.width - margin * 2f - gap * 2f) / 3f);
-        if (GUI.Button(new Rect(margin, y, width, 46), waveActive ? "WAVE IN PROGRESS" : "START WAVE", buttonStyle) && !waveActive) StartWave();
+        if (GUI.Button(new Rect(margin, y, width, 46), waveActive ? "RAID IN PROGRESS" : "START RAID", buttonStyle) && !waveActive) StartWave();
         if (GUI.Button(new Rect(margin + width + gap, y, width, 46), "UPGRADE ARCHERS", buttonStyle)) UpgradeArchers();
-        if (GUI.Button(new Rect(margin + (width + gap) * 2f, y, width, 46), "UPGRADE TEMPLE", buttonStyle)) UpgradeTemple();
+        if (GUI.Button(new Rect(margin + (width + gap) * 2f, y, width, 46), "UPGRADE PALACE", buttonStyle)) UpgradeTemple();
 
         if (gameOver)
-            GUI.Box(new Rect(Screen.width / 2f - 180f, Screen.height / 2f - 50f, 360f, 100f), "THE TEMPLE HAS FALLEN\nUpgrade your defenses and try again.", panelStyle);
+            GUI.Box(new Rect(Screen.width / 2f - 180f, Screen.height / 2f - 50f, 360f, 100f), "THE COMMAND PALACE HAS FALLEN\nUpgrade your defenses and try again.", panelStyle);
         else if (wave > 0 && !waveActive)
             GUI.Label(new Rect(Screen.width - 300, 24, 280, 36), "WAVE CLEARED  •  SUPPLIES ARRIVED", textStyle);
     }
