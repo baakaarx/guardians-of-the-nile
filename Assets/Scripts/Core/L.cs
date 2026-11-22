@@ -91,6 +91,7 @@ namespace Nile
             Add("game.subtitle", "مدينة المعبد — قلب الصحراء", "Temple City of the Two Lands");
             Add("ui.language", "EN", "ع");
             Add("ui.close", "إغلاق", "CLOSE");
+            Add("ui.city", "المدينة", "CITY");
             Add("ui.back", "رجوع", "BACK");
             Add("ui.upgrade", "ترقية", "UPGRADE");
             Add("ui.build", "بناء", "BUILD");
@@ -312,6 +313,18 @@ namespace Nile
             Add("msg.resetWarning", "سيتم حذف تقدّمك بالكامل", "This deletes all progress");
             Add("msg.reset", "بدء مدينة جديدة", "NEW CITY");
             Add("msg.offline", "إنتاج أثناء غيابك", "While you were away");
+            Add("hud.gold", "ذهب", "GOLD");
+            Add("hud.stone", "حجر", "STONE");
+            Add("hud.palace", "قصر القيادة", "COMMAND PALACE");
+            Add("hud.guard", "الحرس", "GUARD");
+            Add("hud.ready", "مستعد", "READY");
+            Add("hud.startRaid", "ابدأ الغارة", "START RAID");
+            Add("hud.upgradeArchers", "طوّر الرماة", "UPGRADE ARCHERS");
+            Add("hud.upgradePalace", "طوّر القصر", "UPGRADE PALACE");
+            Add("hud.gameOver", "سقط قصر القيادة", "THE COMMAND PALACE HAS FALLEN");
+            Add("hud.gameOverHint", "طوّر دفاعاتك وحاول من جديد.", "Upgrade your defenses and try again.");
+            Add("hud.waveCleared", "انتهت الغارة", "WAVE CLEARED");
+            Add("hud.suppliesArrived", "وصلت الإمدادات", "SUPPLIES ARRIVED");
             Add("hud.wave", "الغزوة", "Raid");
             Add("hud.raidStart", "صدّ الغزاة", "DEFEND");
             Add("hud.raidActive", "الغزاة يهاجمون", "RAID IN PROGRESS");
