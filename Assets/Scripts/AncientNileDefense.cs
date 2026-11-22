@@ -26,6 +26,7 @@ public sealed class AncientNileDefense : MonoBehaviour
     private GUIStyle titleStyle;
     private GUIStyle textStyle;
     private GUIStyle buttonStyle;
+    private GUIStyle panelStyle;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void EnsurePrototypeIsPresent()
@@ -38,6 +39,7 @@ public sealed class AncientNileDefense : MonoBehaviour
     {
         BuildScene();
         ConfigureCamera();
+        StartWave();
     }
 
     private void Update()
@@ -66,20 +68,20 @@ public sealed class AncientNileDefense : MonoBehaviour
 
     private void BuildScene()
     {
-        RenderSettings.ambientLight = new Color(0.72f, 0.69f, 0.60f);
+        RenderSettings.ambientLight = new Color(0.64f, 0.67f, 0.68f);
         RenderSettings.fog = true;
-        RenderSettings.fogColor = new Color(0.79f, 0.70f, 0.52f);
-        RenderSettings.fogDensity = 0.0045f;
+        RenderSettings.fogColor = new Color(0.56f, 0.65f, 0.68f);
+        RenderSettings.fogDensity = 0.0025f;
 
         GameObject sun = new GameObject("Late afternoon sun");
         Light sunlight = sun.AddComponent<Light>();
         sunlight.type = LightType.Directional;
-        sunlight.color = new Color(1f, 0.82f, 0.61f);
-        sunlight.intensity = 1.35f;
+        sunlight.color = new Color(1f, 0.88f, 0.72f);
+        sunlight.intensity = 1.15f;
         sunlight.shadows = LightShadows.Soft;
         sun.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
 
-        CreateBlock("Sandy battlefield", PrimitiveType.Plane, new Vector3(0f, -0.25f, 5f), new Vector3(5.5f, 1f, 6.8f), new Color(0.58f, 0.43f, 0.27f));
+        CreateBlock("Sandy battlefield", PrimitiveType.Plane, new Vector3(0f, -0.25f, 5f), new Vector3(5.5f, 1f, 6.8f), new Color(0.57f, 0.47f, 0.34f));
         CreateBlock("Nile channel", PrimitiveType.Cube, new Vector3(-15f, -0.05f, 5f), new Vector3(5f, 0.12f, 42f), new Color(0.08f, 0.35f, 0.43f));
         CreateBlock("Nile bank", PrimitiveType.Cube, new Vector3(-11.7f, 0.05f, 5f), new Vector3(1.8f, 0.35f, 42f), new Color(0.39f, 0.47f, 0.29f));
 
@@ -130,6 +132,53 @@ public sealed class AncientNileDefense : MonoBehaviour
             CreateBlock("Torch stand", PrimitiveType.Cylinder, new Vector3(i % 2 == 0 ? -3.3f : 3.3f, 1.2f, -3f + i * 2f), new Vector3(0.22f, 1.2f, 0.22f), darkStone);
             CreateBlock("Torch flame", PrimitiveType.Sphere, new Vector3(i % 2 == 0 ? -3.3f : 3.3f, 2.0f, -3f + i * 2f), new Vector3(0.28f, 0.45f, 0.28f), new Color(1f, 0.48f, 0.12f));
         }
+
+        // Framing landmarks: palms, carved gate bands, and Egyptian standards.
+        for (int i = 0; i < 6; i++)
+        {
+            float z = -8f + i * 4.2f;
+            CreatePalm(new Vector3(-9.4f, 0f, z), 1.0f + (i % 3) * 0.12f);
+            if (i % 2 == 0) CreatePalm(new Vector3(9.2f, 0f, z + 1.4f), 0.9f);
+        }
+        for (int side = -1; side <= 1; side += 2)
+        {
+            CreateBlock("Gate lapis inlay", PrimitiveType.Cube, new Vector3(side * 3.5f, 2.0f, 6.31f), new Vector3(0.28f, 2.35f, 0.08f), new Color(0.07f, 0.35f, 0.48f));
+            CreateBanner(new Vector3(side * 4.7f, 4.1f, 5.1f), side);
+        }
+        for (int i = 0; i < 20; i++)
+        {
+            float x = -10.5f + (i * 7.13f % 21f);
+            float z = -10f + (i * 5.37f % 33f);
+            if (Mathf.Abs(x) < 7.7f && z < 8f) continue;
+            CreateBlock("Desert sandstone boulder", PrimitiveType.Dodecahedron,
+                new Vector3(x, 0.18f, z), new Vector3(0.35f + (i % 3) * 0.13f, 0.28f, 0.3f + (i % 2) * 0.12f),
+                i % 2 == 0 ? new Color(0.47f, 0.39f, 0.29f) : new Color(0.68f, 0.55f, 0.39f));
+        }
+    }
+
+    private void CreatePalm(Vector3 position, float scale)
+    {
+        CreateBlock("Date palm trunk", PrimitiveType.Cylinder, position + Vector3.up * (1.8f * scale),
+            new Vector3(0.38f * scale, 1.8f * scale, 0.38f * scale), new Color(0.34f, 0.25f, 0.16f));
+        Vector3 crown = position + Vector3.up * (3.35f * scale);
+        for (int i = 0; i < 7; i++)
+        {
+            float angle = i * (360f / 7f);
+            GameObject frond = CreateBlock("Palm frond", PrimitiveType.Capsule, crown,
+                new Vector3(0.22f * scale, 1.2f * scale, 0.42f * scale), new Color(0.22f, 0.38f, 0.24f));
+            frond.transform.rotation = Quaternion.Euler(0f, angle, -48f);
+        }
+        CreateBlock("Palm crown", PrimitiveType.Sphere, crown, Vector3.one * (0.45f * scale), new Color(0.45f, 0.36f, 0.18f));
+    }
+
+    private void CreateBanner(Vector3 position, int side)
+    {
+        CreateBlock("Banner pole", PrimitiveType.Cylinder, position, new Vector3(0.07f, 1.65f, 0.07f), darkStone);
+        GameObject cloth = CreateBlock("Nile blue banner", PrimitiveType.Cube,
+            position + new Vector3(side * 0.52f, -0.34f, 0f), new Vector3(0.95f, 0.9f, 0.06f), new Color(0.05f, 0.34f, 0.48f));
+        cloth.transform.rotation = Quaternion.Euler(0f, 0f, side * -5f);
+        CreateBlock("Banner gold emblem", PrimitiveType.Sphere,
+            position + new Vector3(side * 0.52f, -0.32f, -0.055f), new Vector3(0.28f, 0.3f, 0.08f), new Color(0.92f, 0.68f, 0.25f));
     }
 
     private void CreatePyramid(string objectName, Vector3 position, float height, Color color)
@@ -157,10 +206,12 @@ public sealed class AncientNileDefense : MonoBehaviour
             camera = cameraObject.AddComponent<Camera>();
         }
         camera.orthographic = true;
-        camera.orthographicSize = 12.5f;
-        camera.transform.position = new Vector3(0f, 27f, -19f);
-        camera.transform.rotation = Quaternion.Euler(55f, 0f, 0f);
-        camera.backgroundColor = new Color(0.8f, 0.64f, 0.42f);
+        camera.orthographicSize = 11f;
+        camera.transform.position = new Vector3(0f, 24f, -23f);
+        camera.transform.LookAt(new Vector3(0f, 1.1f, 3f));
+        camera.backgroundColor = new Color(0.56f, 0.65f, 0.68f);
+        camera.nearClipPlane = 0.1f;
+        camera.farClipPlane = 180f;
     }
 
     private GameObject CreateBlock(string objectName, PrimitiveType type, Vector3 position, Vector3 scale, Color color)
@@ -172,6 +223,7 @@ public sealed class AncientNileDefense : MonoBehaviour
         Renderer renderer = item.GetComponent<Renderer>();
         renderer.material = new Material(Shader.Find("Standard"));
         renderer.material.color = color;
+        if (renderer.material.HasProperty("_Glossiness")) renderer.material.SetFloat("_Glossiness", 0.12f);
         return item;
     }
 
@@ -279,31 +331,46 @@ public sealed class AncientNileDefense : MonoBehaviour
     private void OnGUI()
     {
         EnsureStyles();
-        GUI.Box(new Rect(16, 16, 390, 136), GUIContent.none);
-        GUI.Label(new Rect(30, 23, 360, 32), "حُرّاس النيل | Guardians of the Nile", titleStyle);
-        GUI.Label(new Rect(30, 60, 360, 26), "ذهب: " + gold + "    حجر: " + stone + "    الموجة: " + wave, textStyle);
-        GUI.Label(new Rect(30, 88, 360, 26), "صحة المعبد: " + templeHealth + " / " + templeMaxHealth, textStyle);
-        GUI.Label(new Rect(30, 116, 360, 26), "الرماة مستوى " + archerLevel + "    المعبد مستوى " + templeLevel, textStyle);
+        GUI.Box(new Rect(16, 16, 370, 142), GUIContent.none, panelStyle);
+        GUI.Label(new Rect(30, 22, 340, 34), "GUARDIANS OF THE NILE", titleStyle);
+        GUI.Label(new Rect(30, 60, 340, 25), "GOLD  " + gold + "     STONE  " + stone, textStyle);
+        GUI.Label(new Rect(30, 88, 340, 25), "WAVE  " + Mathf.Max(1, wave) + (waveActive ? "   •   UNDER ATTACK" : "   •   READY"), textStyle);
+        GUI.Label(new Rect(30, 116, 340, 25), "TEMPLE  " + templeHealth + " / " + templeMaxHealth + "     ARCHERS  LV " + archerLevel, textStyle);
 
-        float y = Screen.height - 68f;
-        if (GUI.Button(new Rect(16, y, 190, 48), waveActive ? "الموجة جارية..." : "ابدأ موجة الأعداء", buttonStyle) && !waveActive) StartWave();
-        if (GUI.Button(new Rect(216, y, 190, 48), "طوّر الرماة", buttonStyle)) UpgradeArchers();
-        if (GUI.Button(new Rect(416, y, 190, 48), "طوّر المعبد", buttonStyle)) UpgradeTemple();
+        float y = Screen.height - 64f;
+        float margin = 18f;
+        float gap = 10f;
+        float width = Mathf.Max(130f, (Screen.width - margin * 2f - gap * 2f) / 3f);
+        if (GUI.Button(new Rect(margin, y, width, 46), waveActive ? "WAVE IN PROGRESS" : "START WAVE", buttonStyle) && !waveActive) StartWave();
+        if (GUI.Button(new Rect(margin + width + gap, y, width, 46), "UPGRADE ARCHERS", buttonStyle)) UpgradeArchers();
+        if (GUI.Button(new Rect(margin + (width + gap) * 2f, y, width, 46), "UPGRADE TEMPLE", buttonStyle)) UpgradeTemple();
 
         if (gameOver)
-            GUI.Box(new Rect(Screen.width / 2f - 160f, Screen.height / 2f - 50f, 320f, 100f), "سقط المعبد! أعد المحاولة بعد تطوير دفاعاتك.");
+            GUI.Box(new Rect(Screen.width / 2f - 180f, Screen.height / 2f - 50f, 360f, 100f), "THE TEMPLE HAS FALLEN\nUpgrade your defenses and try again.", panelStyle);
         else if (wave > 0 && !waveActive)
-            GUI.Label(new Rect(Screen.width - 270, 24, 250, 36), "انتصرت في الموجة! وصلت إمدادات جديدة.", textStyle);
+            GUI.Label(new Rect(Screen.width - 300, 24, 280, 36), "WAVE CLEARED  •  SUPPLIES ARRIVED", textStyle);
     }
 
     private void EnsureStyles()
     {
         if (titleStyle != null) return;
-        titleStyle = new GUIStyle(GUI.skin.label) { fontSize = 20, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };
-        titleStyle.normal.textColor = new Color(0.29f, 0.2f, 0.1f);
-        textStyle = new GUIStyle(GUI.skin.label) { fontSize = 16, alignment = TextAnchor.MiddleLeft };
-        textStyle.normal.textColor = new Color(0.18f, 0.16f, 0.12f);
-        buttonStyle = new GUIStyle(GUI.skin.button) { fontSize = 16, fontStyle = FontStyle.Bold };
+        panelStyle = new GUIStyle(GUI.skin.box);
+        panelStyle.normal.background = MakeTexture(new Color(0.055f, 0.075f, 0.085f, 0.88f));
+        titleStyle = new GUIStyle(GUI.skin.label) { fontSize = 19, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };
+        titleStyle.normal.textColor = new Color(0.96f, 0.79f, 0.43f);
+        textStyle = new GUIStyle(GUI.skin.label) { fontSize = 15, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };
+        textStyle.normal.textColor = new Color(0.91f, 0.92f, 0.88f);
+        buttonStyle = new GUIStyle(GUI.skin.button) { fontSize = 14, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
+        buttonStyle.normal.textColor = new Color(0.98f, 0.88f, 0.65f);
+        buttonStyle.hover.textColor = Color.white;
+    }
+
+    private Texture2D MakeTexture(Color color)
+    {
+        Texture2D texture = new Texture2D(1, 1);
+        texture.SetPixel(0, 0, color);
+        texture.Apply();
+        return texture;
     }
 }
 
@@ -357,3 +424,4 @@ public sealed class AncientEnemy : MonoBehaviour
         }
     }
 }
+
