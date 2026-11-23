@@ -67,12 +67,12 @@ public static class NileWorldSurface
             normal.wrapMode = TextureWrapMode.Clamp;
             normal.filterMode = FilterMode.Trilinear;
             material.SetTexture("_BumpMap", normal);
-            material.SetFloat("_BumpScale", 0.42f);
+            material.SetFloat("_BumpScale", 0.2f);
             material.EnableKeyword("_NORMALMAP");
         }
         material.SetColor("_Color", Color.white);
-        material.SetFloat("_Glossiness", 0.17f);
-        material.SetFloat("_Metallic", 0.02f);
+        material.SetFloat("_Glossiness", 0.075f);
+        material.SetFloat("_Metallic", 0f);
         return material;
     }
 

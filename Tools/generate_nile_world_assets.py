@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Generate Unity-importable Nile Delta terrain, boulder scatter, river meshes and tiling textures.
-Requires Pillow: python -m pip install Pillow
+Requires Pillow and NumPy; use --terrain-only to iterate on the desert ground by itself.
 """
 from __future__ import annotations
 import math
 import random
+import argparse
 from pathlib import Path
-from PIL import Image, ImageFilter, ImageOps
+import numpy as np
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = ROOT / "Assets/Resources/NileWorld/Models"
@@ -45,30 +47,35 @@ def river_x(z: float) -> float:
 
 
 def terrain_height(x: float, z: float) -> float:
-    broad = value_noise(x, z, 18.0, SEED + 1)
-    dune = value_noise(x, z, 7.0, SEED + 2)
-    grit = value_noise(x, z, 2.0, SEED + 3)
-    detail = 0.21 * broad + 0.085 * dune + 0.022 * grit
-    center_mask = math.exp(-((x / 15.5) ** 4 + (z / 17.0) ** 4))
-    detail *= 1.0 - 0.74 * center_mask
-    h = -0.055 + detail
+    # Large, low dunes with broken wind ridges; avoid the pinched, noisy look of raw value noise.
+    broad = value_noise(x, z, 27.0, SEED + 1)
+    medium = value_noise(x, z, 11.0, SEED + 2)
+    warp = value_noise(x, z, 19.0, SEED + 3) * 5.5
+    phase = (x + warp) * (2.0 * math.pi / 23.0)
+    wind_ridges = 0.072 * math.sin(phase) + 0.018 * math.sin(phase * 2.0 + medium * 1.3)
+    fine = value_noise(x, z, 4.2, SEED + 4)
+    detail = 0.16 * broad + 0.046 * medium + wind_ridges + 0.007 * fine
+    # Keep the city footprint nearly level; dunes become more pronounced beyond its edge.
+    center_mask = math.exp(-((x / 17.0) ** 4 + (z / 18.5) ** 4))
+    detail *= 1.0 - 0.82 * center_mask
+    h = -0.025 + detail
     d = abs(x - river_x(z))
-    # Broad, sloped Nile valley with a lower gravel bed and raised natural banks.
+    # Broad, gently sloped Nile valley with a lower channel bed and softened floodplain.
     if d < 3.55:
         t = max(0.0, min(1.0, (d - 2.15) / (3.55 - 2.15)))
-        valley = -0.90 * (1.0 - smooth(t))
-        h += valley
+        h -= 0.90 * (1.0 - smooth(t))
     elif d < 7.5:
         t = max(0.0, min(1.0, (d - 3.55) / (7.5 - 3.55)))
         h -= 0.075 * (1.0 - smooth(t))
-    # Wind-shaped low dunes beyond the settlement perimeter.
-    outer = max(0.0, min(1.0, (max(abs(x), abs(z)) - 17.0) / 24.0))
-    h += outer * max(0.0, broad) * 0.22
+    # A final broad, soft shoulder frames the playable area without a flat tabletop.
+    outer = max(0.0, min(1.0, (max(abs(x), abs(z)) - 28.0) / 28.0))
+    h += outer * (0.055 * max(0.0, broad) + 0.022 * wind_ridges)
     return h
 
 
-def write_terrain_obj(path: Path, nx: int = 184, nz: int = 164) -> None:
-    xmin, xmax, zmin, zmax = -45.0, 45.0, -40.0, 40.0
+def write_terrain_obj(path: Path, nx: int = 250, nz: int = 230) -> None:
+    # Extra margin moves the hard map edge out of the normal isometric camera frame.
+    xmin, xmax, zmin, zmax = -60.0, 60.0, -55.0, 55.0
     dx, dz = (xmax-xmin)/nx, (zmax-zmin)/nz
     lines = ["mtllib SaharaDelta.mtl", "o SaharaDeltaTerrain", "usemtl SaharaGround"]
     uv_lines = []
@@ -206,44 +213,60 @@ def resized_noise(size: int, cell: int, seed: int) -> Image.Image:
     return small.resize((size,size),Image.Resampling.BICUBIC)
 
 
-def make_ground_textures() -> None:
-    size=1024
-    broad=resized_noise(size,72,SEED+11)
-    medium=resized_noise(size,22,SEED+12)
-    fine=resized_noise(size,5,SEED+13)
-    grain=resized_noise(size,2,SEED+14)
-    bp,mp,fp,gp=(im.load() for im in (broad,medium,fine,grain))
-    albedo=Image.new("RGB",(size,size)); ap=albedo.load()
-    heightmap=Image.new("L",(size,size)); hp=heightmap.load()
-    for y in range(size):
-        for x in range(size):
-            b,m,f,g=bp[x,y],mp[x,y],fp[x,y],gp[x,y]
-            patch=0.62*b+0.38*m
-            grit=(f-128)*0.24+(g-128)*0.16
-            # Broad ochre dunes fade into dark, fractured sandstone shelves.
-            rock=max(0.0,min(1.0,(patch-147)/47.0))
-            vein=max(0.0,1.0-abs((0.55*b+0.45*m)-148)/10.0)*rock
-            sand=(197+grit,151+grit*0.78,91+grit*0.55)
-            stone=(105+grit*0.72,86+grit*0.63,66+grit*0.52)
-            col=[]
-            for a,c in zip(sand,stone): col.append(int(max(0,min(255,a*(1-rock)+c*rock+vein*10))))
-            ap[x,y]=tuple(col)
-            hp[x,y]=int(max(0,min(255,128+(0.46*b+0.34*m+0.20*f-128)*0.92)))
-    # Subtle warm mineral flecks and wind-ripple detail, kept low contrast for tiled distance.
-    albedo=albedo.filter(ImageFilter.GaussianBlur(0.22))
-    albedo.save(TEXTURE_DIR/"SaharaGround_Albedo.png",optimize=True)
-    # Tangent-space normal map from the procedural height field.
-    hpx=heightmap.load(); normal=Image.new("RGB",(size,size)); np=normal.load(); strength=2.2
-    for y in range(size):
-        ym=(y-1)%size; yp=(y+1)%size
-        for x in range(size):
-            xm=(x-1)%size; xp=(x+1)%size
-            dx=(hpx[xp,y]-hpx[xm,y])/255.0*strength
-            dy=(hpx[x,yp]-hpx[x,ym])/255.0*strength
-            nx,ny,nz=-dx,-dy,1.0
-            ln=math.sqrt(nx*nx+ny*ny+nz*nz)
-            np[x,y]=(int((nx/ln*.5+.5)*255),int((ny/ln*.5+.5)*255),int((nz/ln*.5+.5)*255))
-    normal.save(TEXTURE_DIR/"SaharaGround_Normal.png",optimize=True)
+def periodic_value_noise(size: int, cells: int, seed: int) -> np.ndarray:
+    """Seamless, smooth value noise in [-1, 1], generated at arbitrary texture resolution."""
+    rng = np.random.default_rng(seed)
+    lattice = rng.uniform(-1.0, 1.0, (cells, cells)).astype(np.float32)
+    coord = np.arange(size, dtype=np.float32) * (cells / size)
+    base = np.floor(coord).astype(np.int32)
+    blend = coord - base
+    blend = blend * blend * (3.0 - 2.0 * blend)
+    x0, x1 = base % cells, (base + 1) % cells
+    y0, y1 = x0, x1
+    a = lattice[y0[:, None], x0[None, :]]
+    b = lattice[y0[:, None], x1[None, :]]
+    c = lattice[y1[:, None], x0[None, :]]
+    d = lattice[y1[:, None], x1[None, :]]
+    top = a + (b - a) * blend[None, :]
+    bottom = c + (d - c) * blend[None, :]
+    return top + (bottom - top) * blend[:, None]
+
+
+def make_ground_textures(size: int = 4096) -> None:
+    # Broad, tileable layers give believable color breakup without the harsh speckled noise
+    # that looked like a repeating synthetic pattern in the previous terrain pass.
+    broad = periodic_value_noise(size, 5, SEED + 11)
+    medium = periodic_value_noise(size, 18, SEED + 12)
+    fine = periodic_value_noise(size, 128, SEED + 13)
+    grain = periodic_value_noise(size, 520, SEED + 14)
+    micro = periodic_value_noise(size, 1500, SEED + 15)
+    u = (np.arange(size, dtype=np.float32) / size)[None, :]
+    v = (np.arange(size, dtype=np.float32) / size)[:, None]
+    # Fine wind marks bend with the larger sand forms instead of forming a regular grid.
+    phase = 2.0 * np.pi * (u * 5.0 + broad * 0.13 + medium * 0.035)
+    dune_tone = np.sin(phase) * 0.72 + np.sin(phase * 2.0 + medium * 0.35) * 0.2
+    ripple = np.sin(2.0 * np.pi * (v * 128.0 + u * 6.0 + broad * 0.12 + fine * 0.035))
+
+    tone = broad * 7.2 + medium * 4.2 + fine * 1.9 + grain * 0.86 + micro * 0.4
+    tone += dune_tone * 2.0 + ripple * 0.58
+    red = np.clip(190.0 + tone + broad * 1.35, 0, 255)
+    green = np.clip(171.0 + tone * 0.91 + broad * 0.85 + medium * 0.45, 0, 255)
+    blue = np.clip(137.0 + tone * 0.76 + broad * 0.48 + medium * 0.4, 0, 255)
+    albedo = np.stack((red, green, blue), axis=-1).astype(np.uint8)
+    Image.fromarray(albedo, "RGB").save(TEXTURE_DIR / "SaharaGround_Albedo.png", optimize=True)
+
+    # A very restrained tangent normal carries only sand-grain and ripple detail;
+    # larger dunes are modeled in the terrain mesh so they shade at every distance.
+    micro_height = fine * 0.007 + grain * 0.003 + micro * 0.0015 + ripple * 0.008
+    dx = (np.roll(micro_height, -1, axis=1) - np.roll(micro_height, 1, axis=1)) * 18.0
+    dy = (np.roll(micro_height, -1, axis=0) - np.roll(micro_height, 1, axis=0)) * 18.0
+    nx, ny, nz = -dx, -dy, np.ones_like(dx)
+    length = np.sqrt(nx * nx + ny * ny + nz * nz)
+    normal = np.stack(((nx / length * 0.5 + 0.5) * 255.0,
+                       (ny / length * 0.5 + 0.5) * 255.0,
+                       (nz / length * 0.5 + 0.5) * 255.0), axis=-1).astype(np.uint8)
+    Image.fromarray(normal, "RGB").save(TEXTURE_DIR / "SaharaGround_Normal.png", optimize=True)
+    print(f"Generated {size}x{size} seamless desert albedo and normal textures")
 
 
 def make_rock_texture() -> None:
@@ -265,14 +288,25 @@ def write_mtl() -> None:
 
 
 def main() -> None:
-    make_ground_textures(); make_rock_texture()
-    write_terrain_obj(MODEL_DIR/"SaharaDelta.obj")
-    write_river_obj(MODEL_DIR/"BlueNileChannel.obj")
-    write_boulder_obj(MODEL_DIR/"NileBoulderScatter.obj")
-    write_mtl()
-    for p in sorted(MODEL_DIR.glob("*")):
-        print(p.relative_to(ROOT),p.stat().st_size)
-    for p in sorted(TEXTURE_DIR.glob("*")):
-        print(p.relative_to(ROOT),p.stat().st_size)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--terrain-only", action="store_true",
+                        help="regenerate only the desert terrain mesh and its two textures")
+    parser.add_argument("--texture-size", type=int, default=4096,
+                        help="square desert albedo/normal resolution (default: 4096)")
+    args = parser.parse_args()
+    if args.texture_size < 512 or args.texture_size > 8192:
+        parser.error("--texture-size must be between 512 and 8192")
 
-if __name__ == "__main__": main()
+    make_ground_textures(args.texture_size)
+    write_terrain_obj(MODEL_DIR / "SaharaDelta.obj")
+    if not args.terrain_only:
+        make_rock_texture()
+        write_river_obj(MODEL_DIR / "BlueNileChannel.obj")
+        write_boulder_obj(MODEL_DIR / "NileBoulderScatter.obj")
+        write_mtl()
+    for directory in (MODEL_DIR, TEXTURE_DIR):
+        for path in sorted(directory.glob("*")):
+            print(path.relative_to(ROOT), path.stat().st_size)
+
+if __name__ == "__main__":
+    main()
