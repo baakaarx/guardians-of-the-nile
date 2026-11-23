@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using UnityEditor;
+using UnityEngine;
 
 /// <summary>Applies the correct colour-space and wrap settings to generated terrain textures.</summary>
 public sealed class NileWorldTextureImporter : AssetPostprocessor
