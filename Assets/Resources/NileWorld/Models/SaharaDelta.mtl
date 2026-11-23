@@ -1,0 +1,11 @@
+newmtl SaharaGround
+Kd 1.0 1.0 1.0
+Ka 0.25 0.22 0.18
+map_Kd ../Textures/SaharaGround_Albedo.png
+
+newmtl BasaltAndSandstone
+Kd 1.0 1.0 1.0
+map_Kd ../Textures/NileBoulder_Albedo.png
+
+newmtl BlueNile
+Kd 0.025 0.22 0.29

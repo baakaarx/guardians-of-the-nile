@@ -1,5 +1,6 @@
 # Unity-generated folders
 [Ll]ibrary/
+.venv/
 [Tt]emp/
 [Oo]bj/
 [Bb]uild/
