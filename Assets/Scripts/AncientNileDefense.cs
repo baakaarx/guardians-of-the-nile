@@ -105,7 +105,8 @@ public sealed class AncientNileDefense : MonoBehaviour
         fill.transform.rotation = Quaternion.Euler(28f, 148f, 0f);
 
         usingAssetEnvironment = BuildEgyptAssetEnvironment();
-        NileWorldSurface.Build(usingAssetEnvironment ? 1f : 0.72f);
+        // Preserve the river and authored city; omit only the generated rock scatter during the sand pass.
+        NileWorldSurface.Build(usingAssetEnvironment ? 1f : 0.72f, true, false);
         if (usingAssetEnvironment) return;
 
         // Layered sandstone sanctuary, with a clearly readable entrance and columned porch.
