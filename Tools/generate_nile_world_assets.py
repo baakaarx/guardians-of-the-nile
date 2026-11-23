@@ -73,9 +73,9 @@ def terrain_height(x: float, z: float) -> float:
     return h
 
 
-def write_terrain_obj(path: Path, nx: int = 250, nz: int = 230) -> None:
+def write_terrain_obj(path: Path, nx: int = 250, nz: int = 250) -> None:
     # Extra margin moves the hard map edge out of the normal isometric camera frame.
-    xmin, xmax, zmin, zmax = -60.0, 60.0, -55.0, 55.0
+    xmin, xmax, zmin, zmax = -80.0, 80.0, -75.0, 75.0
     dx, dz = (xmax-xmin)/nx, (zmax-zmin)/nz
     lines = ["mtllib SaharaDelta.mtl", "o SaharaDeltaTerrain", "usemtl SaharaGround"]
     uv_lines = []
@@ -249,9 +249,10 @@ def make_ground_textures(size: int = 4096) -> None:
 
     tone = broad * 7.2 + medium * 4.2 + fine * 1.9 + grain * 0.86 + micro * 0.4
     tone += dune_tone * 2.0 + ripple * 0.58
-    red = np.clip(190.0 + tone + broad * 1.35, 0, 255)
-    green = np.clip(171.0 + tone * 0.91 + broad * 0.85 + medium * 0.45, 0, 255)
-    blue = np.clip(137.0 + tone * 0.76 + broad * 0.48 + medium * 0.4, 0, 255)
+    # Keep the authored pigment medium-dark so Unity's warm direct sun does not wash it to ivory.
+    red = np.clip(145.0 + tone + broad * 1.35, 0, 255)
+    green = np.clip(125.0 + tone * 0.91 + broad * 0.85 + medium * 0.45, 0, 255)
+    blue = np.clip(90.0 + tone * 0.76 + broad * 0.48 + medium * 0.4, 0, 255)
     albedo = np.stack((red, green, blue), axis=-1).astype(np.uint8)
     Image.fromarray(albedo, "RGB").save(TEXTURE_DIR / "SaharaGround_Albedo.png", optimize=True)
 

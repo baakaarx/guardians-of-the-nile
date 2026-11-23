@@ -7,28 +7,36 @@ public static class NileWorldSurface
     private const string ModelRoot = "NileWorld/Models/";
     private const string TextureRoot = "NileWorld/Textures/";
 
-    public static void Build(float worldScale)
+    public static void Build(float worldScale, bool includeRiver = true, bool includeRockScatter = false)
     {
         GameObject terrainPrefab = Resources.Load<GameObject>(ModelRoot + "SaharaDelta");
-        GameObject riverPrefab = Resources.Load<GameObject>(ModelRoot + "BlueNileChannel");
-        GameObject rocksPrefab = Resources.Load<GameObject>(ModelRoot + "NileBoulderScatter");
-        if (terrainPrefab == null || riverPrefab == null || rocksPrefab == null)
+        GameObject riverPrefab = includeRiver
+            ? Resources.Load<GameObject>(ModelRoot + "BlueNileChannel") : null;
+        GameObject rocksPrefab = includeRockScatter
+            ? Resources.Load<GameObject>(ModelRoot + "NileBoulderScatter") : null;
+        if (terrainPrefab == null || (includeRiver && riverPrefab == null) ||
+            (includeRockScatter && rocksPrefab == null))
         {
-            Debug.LogError("Nile world meshes were not imported from Assets/Resources/NileWorld/Models.");
+            Debug.LogError("Required Nile world meshes were not imported from Assets/Resources/NileWorld/Models.");
             return;
         }
 
-        var root = new GameObject("Nile Delta | Sandstone, Gravel & Flowing Water");
-        GameObject terrain = InstantiateModel(terrainPrefab, root.transform, worldScale, "Carved sandstone delta");
-        GameObject rocks = InstantiateModel(rocksPrefab, root.transform, worldScale, "Natural sandstone outcrops");
-        GameObject river = InstantiateModel(riverPrefab, root.transform, worldScale, "The Blue Nile | animated channel");
-
+        var root = new GameObject("Nile Delta | Desert Ground");
+        GameObject terrain = InstantiateModel(terrainPrefab, root.transform, worldScale, "Wind-shaped Sahara sand");
         Material groundMaterial = CreateGroundMaterial();
-        Material rockMaterial = CreateRockMaterial();
-        Material waterMaterial = CreateWaterMaterial();
         AssignMaterial(terrain, groundMaterial, true);
-        AssignMaterial(rocks, rockMaterial, true);
-        AssignMaterial(river, waterMaterial, false);
+
+        // Keep the first ground pass free of generated clutter while preserving the existing Nile.
+        if (includeRiver)
+        {
+            GameObject river = InstantiateModel(riverPrefab, root.transform, worldScale, "The Blue Nile | animated channel");
+            AssignMaterial(river, CreateWaterMaterial(), false);
+        }
+        if (includeRockScatter)
+        {
+            GameObject rocks = InstantiateModel(rocksPrefab, root.transform, worldScale, "Natural sandstone outcrops");
+            AssignMaterial(rocks, CreateRockMaterial(), true);
+        }
 
         // The terrain mesh is generated as a real surface, so it can support future placement and picking.
         MeshFilter terrainMesh = terrain.GetComponentInChildren<MeshFilter>();
@@ -70,7 +78,7 @@ public static class NileWorldSurface
             material.SetFloat("_BumpScale", 0.2f);
             material.EnableKeyword("_NORMALMAP");
         }
-        material.SetColor("_Color", Color.white);
+        material.SetColor("_Color", new Color(0.82f, 0.78f, 0.68f));
         material.SetFloat("_Glossiness", 0.075f);
         material.SetFloat("_Metallic", 0f);
         return material;
