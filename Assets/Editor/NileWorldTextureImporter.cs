@@ -14,6 +14,7 @@ public sealed class NileWorldTextureImporter : AssetPostprocessor
             importer.sRGBTexture = false;
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.filterMode = FilterMode.Trilinear;
+            importer.maxTextureSize = 4096;
             importer.mipmapEnabled = true;
             importer.textureCompression = TextureImporterCompression.CompressedHQ;
         }
@@ -23,6 +24,7 @@ public sealed class NileWorldTextureImporter : AssetPostprocessor
             importer.sRGBTexture = true;
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.filterMode = FilterMode.Trilinear;
+            importer.maxTextureSize = 4096;
             importer.mipmapEnabled = true;
             importer.textureCompression = TextureImporterCompression.CompressedHQ;
         }

@@ -1,6 +1,8 @@
 # Unity-generated folders
 [Ll]ibrary/
 .venv/
+__pycache__/
+*.py[cod]
 [Tt]emp/
 [Oo]bj/
 [Bb]uild/
