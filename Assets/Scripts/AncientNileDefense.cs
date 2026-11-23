@@ -105,11 +105,8 @@ public sealed class AncientNileDefense : MonoBehaviour
         fill.transform.rotation = Quaternion.Euler(28f, 148f, 0f);
 
         usingAssetEnvironment = BuildEgyptAssetEnvironment();
+        NileWorldSurface.Build(usingAssetEnvironment ? 1f : 0.72f);
         if (usingAssetEnvironment) return;
-
-        CreateBlock("Sandy battlefield", PrimitiveType.Plane, new Vector3(0f, -0.25f, 5f), new Vector3(5.5f, 1f, 6.8f), new Color(0.57f, 0.47f, 0.34f));
-        CreateBlock("Nile channel", PrimitiveType.Cube, new Vector3(-15f, -0.05f, 5f), new Vector3(5f, 0.12f, 42f), new Color(0.08f, 0.35f, 0.43f));
-        CreateBlock("Nile bank", PrimitiveType.Cube, new Vector3(-11.7f, 0.05f, 5f), new Vector3(1.8f, 0.35f, 42f), new Color(0.39f, 0.47f, 0.29f));
 
         // Layered sandstone sanctuary, with a clearly readable entrance and columned porch.
         CreateBlock("Temple foundation lower course", PrimitiveType.Cube, new Vector3(0f, 0.35f, -0.8f), new Vector3(8.2f, 0.7f, 7f), darkStone);
@@ -193,13 +190,8 @@ public sealed class AncientNileDefense : MonoBehaviour
         RenderSettings.fogDensity = 0.0011f;
         RenderSettings.ambientLight = new Color(0.69f, 0.72f, 0.69f);
 
-        // Wide, isometric settlement map with a central command palace and ring roads.
-        CreateBlock("Nile Delta Grassland", PrimitiveType.Plane, Vector3.zero,
-            new Vector3(7.5f, 1f, 7.5f), new Color(0.39f, 0.45f, 0.31f));
-        CreateBlock("Nile canal", PrimitiveType.Cube, new Vector3(-30f, 0.025f, 0f),
-            new Vector3(8f, 0.16f, 80f), new Color(0.035f, 0.29f, 0.37f));
-        CreateBlock("Canal bank", PrimitiveType.Cube, new Vector3(-25.5f, 0.06f, 0f),
-            new Vector3(1.2f, 0.22f, 80f), new Color(0.55f, 0.52f, 0.33f));
+        // Detailed sandstone terrain and Nile water are imported as standalone 3D assets
+        // by NileWorldSurface; building geometry below sits directly on that landscape.
 
         Color road = new Color(0.35f, 0.32f, 0.26f);
         for (int side = -1; side <= 1; side += 2)

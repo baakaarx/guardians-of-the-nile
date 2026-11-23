@@ -1,0 +1,30 @@
+#if UNITY_EDITOR
+using UnityEditor;
+
+/// <summary>Applies the correct colour-space and wrap settings to generated terrain textures.</summary>
+public sealed class NileWorldTextureImporter : AssetPostprocessor
+{
+    private void OnPreprocessTexture()
+    {
+        var importer = (TextureImporter)assetImporter;
+        if (assetPath.Contains("SaharaGround_Normal"))
+        {
+            importer.textureType = TextureImporterType.NormalMap;
+            importer.sRGBTexture = false;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.filterMode = FilterMode.Trilinear;
+            importer.mipmapEnabled = true;
+            importer.textureCompression = TextureImporterCompression.CompressedHQ;
+        }
+        else if (assetPath.Contains("SaharaGround_Albedo") || assetPath.Contains("NileBoulder_Albedo"))
+        {
+            importer.textureType = TextureImporterType.Default;
+            importer.sRGBTexture = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.filterMode = FilterMode.Trilinear;
+            importer.mipmapEnabled = true;
+            importer.textureCompression = TextureImporterCompression.CompressedHQ;
+        }
+    }
+}
+#endif
