@@ -168,7 +168,7 @@ namespace Nile
                 case Tab.City: return GameDefinitions.Buildings.Count * 104f + 12f;
                 case Tab.Army: return GameDefinitions.Troops.Count * 148f + 12f;
                 case Tab.Research: return GameDefinitions.Research.Count * 112f + 12f;
-                case Tab.Heroes: return GameDefinitions.Heroes.Count * 102f + 12f;
+                case Tab.Heroes: return GameDefinitions.Heroes.Count * 122f + 12f;
                 default: return GameDefinitions.Quests.Count * 118f + 12f;
             }
         }
@@ -219,11 +219,18 @@ namespace Nile
                 GUI.Label(new Rect(10f, y + 74f, width - 20f, 20f), L.Get("ui.time") + ": " + L.Duration(troopLevel.trainingSeconds * 5f) +
                     "   " + L.Get("ui.cost") + ": " + CostsText(MultiplyCosts(troopLevel.cost, 5)), smallStyle);
                 bool canTrain = campLevel > 0 && game.State != null;
+                long wounded = game.WoundedCount(def.type);
+                bool canHeal = wounded > 0 && game.BuildingLevel(BuildingType.HouseOfHealing) > 0;
+                float buttonGap = 4f;
+                float buttonWidth = (width - 20f - buttonGap * 2f) / 3f;
                 GUI.enabled = canTrain;
-                if (GUI.Button(new Rect(10f, y + 101f, width * .47f - 14f, 29f), L.Get("ui.train") + " ×5", canTrain ? buttonStyle : disabledButtonStyle))
+                if (GUI.Button(new Rect(10f, y + 101f, buttonWidth, 29f), L.Get("ui.train") + " ×5", canTrain ? buttonStyle : disabledButtonStyle))
                     game.TryTrain(def.type, tier, 5);
-                if (GUI.Button(new Rect(width * .5f + 3f, y + 101f, width * .47f - 14f, 29f), L.Get("ui.train") + " ×25", canTrain ? buttonStyle : disabledButtonStyle))
+                if (GUI.Button(new Rect(10f + buttonWidth + buttonGap, y + 101f, buttonWidth, 29f), L.Get("ui.train") + " ×25", canTrain ? buttonStyle : disabledButtonStyle))
                     game.TryTrain(def.type, tier, 25);
+                GUI.enabled = canHeal;
+                if (GUI.Button(new Rect(10f + (buttonWidth + buttonGap) * 2f, y + 101f, buttonWidth, 29f), L.Get("ui.heal"), canHeal ? buttonStyle : disabledButtonStyle))
+                    game.HealWounded(def.type, wounded);
                 GUI.enabled = true;
             }
         }
@@ -256,8 +263,8 @@ namespace Nile
                 HeroDef def = GameDefinitions.Heroes[i];
                 HeroSave save = FindHero(def.id);
                 if (save == null) continue;
-                float y = 8f + i * 102f;
-                GUI.Box(new Rect(0f, y, width, 94f), GUIContent.none, cardStyle);
+                float y = 8f + i * 122f;
+                GUI.Box(new Rect(0f, y, width, 112f), GUIContent.none, cardStyle);
                 string rarity = L.Get("hero.rarity." + def.rarity);
                 GUI.Label(new Rect(10f, y + 5f, width - 142f, 25f), L.Get(def.nameKey) + "  •  " + rarity, headingStyle);
                 string status = save.recruited ? L.Get("hero.level") + " " + save.level + "   ★ " + save.stars + "   " + L.Get(def.factionKey) : L.Get("ui.locked");
@@ -279,6 +286,16 @@ namespace Nile
                     if (GUI.Button(new Rect(width - 132f, y + 23f, 122f, 48f), L.Get("ui.upgrade"), canLevel ? buttonStyle : disabledButtonStyle))
                         game.TryLevelHero(def.id);
                     GUI.enabled = true;
+                }
+                if (save.recruited)
+                {
+                    float assignmentWidth = (width - 160f) * 0.5f;
+                    string armyAssignment = L.Get(save.assignedToArmy ? "hero.assignment.army.on" : "hero.assignment.army");
+                    string wallAssignment = L.Get(save.assignedToWall ? "hero.assignment.wall.on" : "hero.assignment.wall");
+                    if (GUI.Button(new Rect(10f, y + 82f, assignmentWidth, 22f), armyAssignment, buttonStyle))
+                        game.SetHeroAssignment(def.id, save.assignedToWall, !save.assignedToArmy);
+                    if (GUI.Button(new Rect(16f + assignmentWidth, y + 82f, assignmentWidth, 22f), wallAssignment, buttonStyle))
+                        game.SetHeroAssignment(def.id, !save.assignedToWall, save.assignedToArmy);
                 }
             }
         }

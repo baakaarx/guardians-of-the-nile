@@ -277,6 +277,10 @@ namespace Nile
             Add("hero.skill.attack", "يزيد ضرر القوات", "Increases troop attack");
             Add("hero.skill.defence", "يعزّز دفاع الجيش", "Bolsters army defence");
             Add("hero.skill.command", "يرفع قوة المسير", "Increases march strength");
+            Add("hero.assignment.army", "إسناد للجيش", "Assign Army");
+            Add("hero.assignment.army.on", "مع الجيش ✓", "Army ✓");
+            Add("hero.assignment.wall", "إسناد للسور", "Assign Wall");
+            Add("hero.assignment.wall.on", "مع السور ✓", "Wall ✓");
             Add("tech.grain", "وفرة المحاصيل", "Abundant Harvest");
             Add("tech.grain.desc", "يرفع إنتاج الغلال.", "Increases grain production.");
             Add("tech.palm", "صناعة النخيل", "Palm Craft");
@@ -310,6 +314,7 @@ namespace Nile
 
             // ---- Misc --------------------------------------------------------
             Add("msg.saved", "تم الحفظ", "Saved");
+            Add("ui.heal", "علاج الجرحى", "HEAL WOUNDED");
             Add("msg.resetWarning", "سيتم حذف تقدّمك بالكامل", "This deletes all progress");
             Add("msg.reset", "بدء مدينة جديدة", "NEW CITY");
             Add("msg.offline", "إنتاج أثناء غيابك", "While you were away");

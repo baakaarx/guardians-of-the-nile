@@ -148,6 +148,45 @@ namespace Nile
         public List<ResourceAmount> reward = new List<ResourceAmount>();
     }
 
+    /// <summary>Initial combat loop coefficients; all are provisional until reviewed in Unity play tests.</summary>
+    public static class CombatBalance
+    {
+        public const int TempleBaseHealth = 100;
+        public const int TempleHealthPerHallLevel = 25;
+        public const double MaximumHeroBonus = 0.75;
+        public const double MaximumWallDamageReduction = 0.80;
+        public const float TowerBaseDamage = 18f;
+        public const float TowerDamageGrowthPerLevel = 0.12f;
+        public const float TowerBaseCooldown = 1.15f;
+        public const float TowerCooldownReductionPerLevel = 0.08f;
+        public const float TowerMinimumCooldown = 0.28f;
+        public const double ArmyAttackPerVolleyDamage = 10000.0;
+        public const float MaximumArmyVolleyDamage = 45f;
+        public const double WoundsPerBreach = 0.01;
+        public const double MaximumWoundedFractionPerWave = 0.25;
+        public const double ArmyDefenceAttritionBuffer = 20000.0;
+        public const int BaseEnemyCount = 3;
+        public const int EnemiesPerWave = 2;
+        public const int BossWaveInterval = 5;
+        public const float BaseEnemyHealth = 42f;
+        public const float EnemyHealthPerWave = 13f;
+        public const float BaseEnemySpeed = 1.5f;
+        public const float EnemySpeedPerWave = 0.08f;
+        public const int BaseEnemyResourceReward = 7;
+        public const float BossHealthMultiplier = 5f;
+        public const float BossSpeedMultiplier = 0.78f;
+        public const int BossResourceRewardMultiplier = 5;
+        public const float BossVisualScale = 1.65f;
+        public const int BaseBreachDamage = 8;
+        public const int BossBreachDamage = 24;
+        public const long WaveBaseGrainReward = 35;
+        public const long WaveGrainPerWave = 5;
+        public const long WaveBasePalmWoodReward = 20;
+        public const long WavePalmWoodPerWave = 3;
+        public const int BronzeRewardInterval = 3;
+        public const long BronzeBaseWaveReward = 2;
+    }
+
     /// <summary>Read-only runtime catalog. Values explicitly documented as estimates are balancing placeholders.</summary>
     public static class GameDefinitions
     {
