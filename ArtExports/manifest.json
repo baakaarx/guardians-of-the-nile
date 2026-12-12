@@ -1,0 +1,3601 @@
+{
+  "schema_version": 1,
+  "title": "Guardians of the Nile — Generated Art Handoff",
+  "provenance": "Procedural OBJ/MTL models and PNG UI art generated in this repository; static review assets, not final approved game art.",
+  "models": [
+    {
+      "name": "AnubisBarracks",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/AnubisBarracks.obj",
+      "source_obj_sha256": "36c8fc73b3966c1009fd8b8182b04ab3078eac5b3f5aa7445678039ef7d344f6",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/AnubisBarracks.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/AnubisBarracks.glb",
+      "vertices_obj": 3932,
+      "uvs_obj": 8148,
+      "triangles_obj": 7492,
+      "triangles_glb": 7340,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 514747,
+      "glb_bytes": 2370864,
+      "glb_sha256": "81e73118cda2f0ca93788e39d711926ae1696f32ebf7f28ea2060c407c992fc0"
+    },
+    {
+      "name": "ArchersCamp",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/ArchersCamp.obj",
+      "source_obj_sha256": "e04e0a51d6b934a56531a21e97bc30d9ea4fc44c6b7e65b360dc0a09071a79f4",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/ArchersCamp.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/ArchersCamp.glb",
+      "vertices_obj": 3648,
+      "uvs_obj": 7682,
+      "triangles_obj": 7136,
+      "triangles_glb": 7088,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 483488,
+      "glb_bytes": 2494080,
+      "glb_sha256": "bab8afaa5f923e7e746e37fc6c11458710c8634fd46332150367cc3cfe8af885"
+    },
+    {
+      "name": "BronzeMine",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/BronzeMine.obj",
+      "source_obj_sha256": "d7748ec635feff874937b919151882521e2dcfe8d5ce38b9f1be56b5c97b2ea4",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/BronzeMine.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/BronzeMine.glb",
+      "vertices_obj": 3940,
+      "uvs_obj": 7821,
+      "triangles_obj": 7464,
+      "triangles_glb": 7136,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 506816,
+      "glb_bytes": 1553528,
+      "glb_sha256": "48d0e02af46710955c698eab2a762eb1d07e15fbb72e42f8bf7f755e0a4200da"
+    },
+    {
+      "name": "CavalryStables",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/CavalryStables.obj",
+      "source_obj_sha256": "2ac17dbd5e78312c1ef8c1c560d387c196ca56105bc33b21e48ad7f1c5afaf65",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/CavalryStables.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/CavalryStables.glb",
+      "vertices_obj": 5450,
+      "uvs_obj": 10646,
+      "triangles_obj": 10188,
+      "triangles_glb": 9672,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 694884,
+      "glb_bytes": 3085348,
+      "glb_sha256": "dea0770111e39994f9e4bbe509916a7a9e4966a3abcac4a253dd1d7f26cfc74d"
+    },
+    {
+      "name": "Archer_Elite",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Archer_Elite.obj",
+      "source_obj_sha256": "952f99ef50efce36c58ef54941485e8725d786136b78e468925022ba6f2e7000",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Archer_Elite.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Archer_Elite.glb",
+      "vertices_obj": 3136,
+      "uvs_obj": 5352,
+      "triangles_obj": 5740,
+      "triangles_glb": 5350,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 376274,
+      "glb_bytes": 2337016,
+      "glb_sha256": "d78112cbf4223eecb37cee5e70c6a5814ee34f4a4b8e5e962ca272e5db0d920f"
+    },
+    {
+      "name": "Archer_Recruit",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Archer_Recruit.obj",
+      "source_obj_sha256": "df98a9fc0c96924d5b0159f99d744e7b0193ae67fee52d55c3b568d288f46d23",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Archer_Recruit.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Archer_Recruit.glb",
+      "vertices_obj": 3008,
+      "uvs_obj": 5103,
+      "triangles_obj": 5520,
+      "triangles_glb": 5154,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 360674,
+      "glb_bytes": 1995596,
+      "glb_sha256": "40599fe6af6fa1c1b98c1d51f9e05c236a05595e266b958ab3fa3dfb9b165b1d"
+    },
+    {
+      "name": "Archer_Veteran",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Archer_Veteran.obj",
+      "source_obj_sha256": "3fa7cece786d9494d23bccb28f2377327abf14a78b573d042ee7ae1491942443",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Archer_Veteran.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Archer_Veteran.glb",
+      "vertices_obj": 3008,
+      "uvs_obj": 5103,
+      "triangles_obj": 5520,
+      "triangles_glb": 5154,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 360166,
+      "glb_bytes": 2322208,
+      "glb_sha256": "8bab596c075e39b3a9023ed07f4012dd54047a77c450011da4d3650a671e1557"
+    },
+    {
+      "name": "Boss_Apophis",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Boss_Apophis.obj",
+      "source_obj_sha256": "d4c87811bf32a9c85bb540a0b0c6703a4b0d5a43692febde2f9c6f96359246eb",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Boss_Apophis.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Boss_Apophis.glb",
+      "vertices_obj": 3708,
+      "uvs_obj": 6692,
+      "triangles_obj": 6876,
+      "triangles_glb": 6352,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 454708,
+      "glb_bytes": 2392044,
+      "glb_sha256": "beea7368e2444c1e7a3f5d77e8a6f4a17db057ed44867e568c9e78007913c9dc"
+    },
+    {
+      "name": "Boss_CursedPharaoh",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Boss_CursedPharaoh.obj",
+      "source_obj_sha256": "968ff20a52edf7d3d18dcbf884f40d2fbabd3378f61a7cb22d0b7a2adb97dcac",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Boss_CursedPharaoh.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Boss_CursedPharaoh.glb",
+      "vertices_obj": 3340,
+      "uvs_obj": 5786,
+      "triangles_obj": 6108,
+      "triangles_glb": 5688,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 403200,
+      "glb_bytes": 2220128,
+      "glb_sha256": "5d90e6754ae8acd41c373f5df924bf647876f67290c7ba2d052cadc8f2494995"
+    },
+    {
+      "name": "Enemy_CursedPriest",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Enemy_CursedPriest.obj",
+      "source_obj_sha256": "c5179d9bc820ea350ff5c8dcd7723a5e9fd18730e717b480a1505faa314b40c6",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Enemy_CursedPriest.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Enemy_CursedPriest.glb",
+      "vertices_obj": 3532,
+      "uvs_obj": 6071,
+      "triangles_obj": 6472,
+      "triangles_glb": 6012,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 426372,
+      "glb_bytes": 2500856,
+      "glb_sha256": "083b3a3736a652f4821eb3a2b6f195fee61a22c400eaaf9e6f8c1a7bb61777d6"
+    },
+    {
+      "name": "Enemy_CursedScarab",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Enemy_CursedScarab.obj",
+      "source_obj_sha256": "f687fa13c715f5b4de55b301e6b1ea6be5ff526b119765b92fedc46ca3fd67a8",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Enemy_CursedScarab.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Enemy_CursedScarab.glb",
+      "vertices_obj": 962,
+      "uvs_obj": 1670,
+      "triangles_obj": 1728,
+      "triangles_glb": 1588,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 108472,
+      "glb_bytes": 1532012,
+      "glb_sha256": "e38dbbe4d7eb9eca89d06810972070ff143976e4c13e06ed3734ee07f6830fa8"
+    },
+    {
+      "name": "Enemy_DesertScorpion",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Enemy_DesertScorpion.obj",
+      "source_obj_sha256": "e4cc8fb7fbfe49e7cacbedd399702fa4057652071b444d60033460cce51960b0",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Enemy_DesertScorpion.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Enemy_DesertScorpion.glb",
+      "vertices_obj": 2322,
+      "uvs_obj": 4138,
+      "triangles_obj": 4148,
+      "triangles_glb": 3696,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 274496,
+      "glb_bytes": 1780172,
+      "glb_sha256": "a80fe0053611b745b23d7d1ba166591d1dde6ed88305acb9e2701e9d11dfa927"
+    },
+    {
+      "name": "Enemy_Mummy",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Enemy_Mummy.obj",
+      "source_obj_sha256": "4b06757ec5958ca87e570753bd60129fb182834708d6df1f3bfdf76419b08194",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Enemy_Mummy.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Enemy_Mummy.glb",
+      "vertices_obj": 3174,
+      "uvs_obj": 5461,
+      "triangles_obj": 5792,
+      "triangles_glb": 5376,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 381416,
+      "glb_bytes": 2011780,
+      "glb_sha256": "6110f256be8e060a62516eeb9112d93cc2e4d00c89b1b37e6e7dac2c13fcdf8d"
+    },
+    {
+      "name": "Enemy_MummyBrute",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Enemy_MummyBrute.obj",
+      "source_obj_sha256": "9a5e2be59c1733aca427d67baf3213d5d9f8f7dfb0190d010e51f5d4c19011e8",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Enemy_MummyBrute.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Enemy_MummyBrute.glb",
+      "vertices_obj": 3156,
+      "uvs_obj": 5438,
+      "triangles_obj": 5764,
+      "triangles_glb": 5368,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 379887,
+      "glb_bytes": 2015380,
+      "glb_sha256": "00a00679238e49d09713dafff7a0d2670e5c3e0c2beac95be1acde702a3a88fe"
+    },
+    {
+      "name": "Hero_Amenem",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Amenem.obj",
+      "source_obj_sha256": "537eabf6b6e3bafaab798e42287b5976f4990347babd730feab0962705111323",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Amenem.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Amenem.glb",
+      "vertices_obj": 3022,
+      "uvs_obj": 5093,
+      "triangles_obj": 5540,
+      "triangles_glb": 5156,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 360904,
+      "glb_bytes": 1995684,
+      "glb_sha256": "98e94b6fba746fbaa63deb84c22332cef46eb5221fbf19c902391a3cc70ebc76"
+    },
+    {
+      "name": "Hero_Baket",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Baket.obj",
+      "source_obj_sha256": "6f8f81134e5320e3e46105cd205a5669cef2a87bf83e736b54bd11c3af64a8f2",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Baket.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Baket.glb",
+      "vertices_obj": 3076,
+      "uvs_obj": 5247,
+      "triangles_obj": 5664,
+      "triangles_glb": 5300,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 369893,
+      "glb_bytes": 2330876,
+      "glb_sha256": "669b6e414565d850c9c87f4a759ccf17a77c3bc3f308cf888b81faf416577d98"
+    },
+    {
+      "name": "Hero_Hori",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Hori.obj",
+      "source_obj_sha256": "585b6ebb6961996c1ed390a0eceab43786829abfe0450c4b88a5072cd21f9a93",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Hori.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Hori.glb",
+      "vertices_obj": 3034,
+      "uvs_obj": 5129,
+      "triangles_obj": 5560,
+      "triangles_glb": 5176,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 362748,
+      "glb_bytes": 2321808,
+      "glb_sha256": "8f8df987790068ca0f0140234fd5412262caeda12d9450aa6856ea24f18d1d83"
+    },
+    {
+      "name": "Hero_Khepri",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Khepri.obj",
+      "source_obj_sha256": "8424497c279aa5fbf3c606a0811066b28acedcb763789f9dad244fc8c1d0fa2a",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Khepri.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Khepri.glb",
+      "vertices_obj": 3152,
+      "uvs_obj": 5360,
+      "triangles_obj": 5784,
+      "triangles_glb": 5396,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 378511,
+      "glb_bytes": 1740896,
+      "glb_sha256": "e6858863b07be45e0cb9e365cd877428b7626705dd2342651a0b02da4a420778"
+    },
+    {
+      "name": "Hero_Meryt",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Meryt.obj",
+      "source_obj_sha256": "6f93a6a3cd006303161c8871fe1c60555a0a635467ddd5de969eab3cb2a8c567",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Meryt.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Meryt.glb",
+      "vertices_obj": 3264,
+      "uvs_obj": 5640,
+      "triangles_obj": 5996,
+      "triangles_glb": 5606,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 394299,
+      "glb_bytes": 2352768,
+      "glb_sha256": "b1610c11d298562a9ea3d38aecce10843e780267bfecd3cfcba718e774d7957a"
+    },
+    {
+      "name": "Hero_Montu",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Montu.obj",
+      "source_obj_sha256": "20aef715494e30285c23f50a591c00ff51e46a43b4832769d81aa563570b6593",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Montu.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Montu.glb",
+      "vertices_obj": 3032,
+      "uvs_obj": 5135,
+      "triangles_obj": 5568,
+      "triangles_glb": 5204,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 363047,
+      "glb_bytes": 1998864,
+      "glb_sha256": "371939c3aa1008fa6454590ae8ea99c710152de4e69b1077ed2da210edae6e1a"
+    },
+    {
+      "name": "Hero_Mut",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Mut.obj",
+      "source_obj_sha256": "5e59534bf7ab5b7f7d9234462070059e072e8d4e34dbd360da7ad390579e4525",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Mut.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Mut.glb",
+      "vertices_obj": 3144,
+      "uvs_obj": 5415,
+      "triangles_obj": 5784,
+      "triangles_glb": 5420,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 379387,
+      "glb_bytes": 2014896,
+      "glb_sha256": "785fb398d7f72741ca0d707161075873783b2c3ec227ded21e8a1505dd0c51e4"
+    },
+    {
+      "name": "Hero_Nakht",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Nakht.obj",
+      "source_obj_sha256": "6ad22df25ed570059126aced130911c233a5d5216d2fec40b4e77acacdadbdc3",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Nakht.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Nakht.glb",
+      "vertices_obj": 2944,
+      "uvs_obj": 4951,
+      "triangles_obj": 5400,
+      "triangles_glb": 5036,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 351176,
+      "glb_bytes": 1986884,
+      "glb_sha256": "8a98706b7a42b275c387ffac35bde126329a54071a418a3fe200b10901e55d8c"
+    },
+    {
+      "name": "Hero_Neferu",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Neferu.obj",
+      "source_obj_sha256": "42869d2da59e880652f91e171f0c4060bea5b3258b4ac3efa25f1c3f1676fd26",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Neferu.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Neferu.glb",
+      "vertices_obj": 3288,
+      "uvs_obj": 5688,
+      "triangles_obj": 6052,
+      "triangles_glb": 5664,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 397633,
+      "glb_bytes": 2354636,
+      "glb_sha256": "9a6c0553b012159e2e8992f0eb5e1b62172aa1cab2df1f03a22b55b35bb4abff"
+    },
+    {
+      "name": "Hero_Pashet",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Pashet.obj",
+      "source_obj_sha256": "78505728580a706f5aba9b96e6ffa57727a9a930289c9026574bdc1dde95ef12",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Pashet.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Pashet.glb",
+      "vertices_obj": 3392,
+      "uvs_obj": 5868,
+      "triangles_obj": 6216,
+      "triangles_glb": 5788,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 410025,
+      "glb_bytes": 1767656,
+      "glb_sha256": "6e1f3d4295e23617c9f79a163bce22c3f1e36a757af3997ae6482cf0ce173cf5"
+    },
+    {
+      "name": "Hero_Seshat",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Seshat.obj",
+      "source_obj_sha256": "00e61c9cf66caf57c4d1c00f2b16dc667e4dee839bec39b692abb0503b258831",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Seshat.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Seshat.glb",
+      "vertices_obj": 3140,
+      "uvs_obj": 5423,
+      "triangles_obj": 5768,
+      "triangles_glb": 5404,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 378422,
+      "glb_bytes": 2013952,
+      "glb_sha256": "6aedef1700808e21d5baea6f0ada74f3cabc62b391e6e2d1d6d3deebfb38fa5d"
+    },
+    {
+      "name": "Hero_Sobek",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Sobek.obj",
+      "source_obj_sha256": "a9c4319eec3fdb21cf4861a03c5f597823c98f1c663ffe294293e324005057bb",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Sobek.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Sobek.glb",
+      "vertices_obj": 3104,
+      "uvs_obj": 5279,
+      "triangles_obj": 5676,
+      "triangles_glb": 5288,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 371668,
+      "glb_bytes": 1735860,
+      "glb_sha256": "676145ae17177b2a7bde6360071c2620f9471b927ede760281afd302de222fea"
+    },
+    {
+      "name": "Hero_Tia",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Tia.obj",
+      "source_obj_sha256": "80b1d0f217396c6197081945cce8883fffb169905f4bbc4ddcf60a274f698979",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Hero_Tia.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Hero_Tia.glb",
+      "vertices_obj": 3236,
+      "uvs_obj": 5631,
+      "triangles_obj": 5968,
+      "triangles_glb": 5604,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 392344,
+      "glb_bytes": 2027480,
+      "glb_sha256": "30d080b73d9092ec68b01bc06798ef87add1a422aa51560d52bf252966396767"
+    },
+    {
+      "name": "Spearman_Elite",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Spearman_Elite.obj",
+      "source_obj_sha256": "72ab7c5d29aff3d7af80ca022f61763ed95b470bf3c21ffb9c3ec6a6aebc234a",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Spearman_Elite.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Spearman_Elite.glb",
+      "vertices_obj": 3128,
+      "uvs_obj": 5328,
+      "triangles_obj": 5724,
+      "triangles_glb": 5336,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 375147,
+      "glb_bytes": 2335700,
+      "glb_sha256": "1f88a9f3573f8c59a39c347fe79fcf66516f1e69e405f053c5581e45343e8118"
+    },
+    {
+      "name": "Spearman_Recruit",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Spearman_Recruit.obj",
+      "source_obj_sha256": "83255e883daa771f2a79fa963b72a4b032c342fc2bf5c24061500accfa9c924d",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Spearman_Recruit.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Spearman_Recruit.glb",
+      "vertices_obj": 3000,
+      "uvs_obj": 5079,
+      "triangles_obj": 5504,
+      "triangles_glb": 5140,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 359588,
+      "glb_bytes": 1994284,
+      "glb_sha256": "106d88770a6c15343bb83e9bbb6799da93f14171b2d8bc42ea08b3800f68d020"
+    },
+    {
+      "name": "Spearman_Veteran",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/Spearman_Veteran.obj",
+      "source_obj_sha256": "2e74e07523edcc0fbbec081aeaa7065140a50f83bfa77f3f67927b966ba6de67",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/Spearman_Veteran.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/Spearman_Veteran.glb",
+      "vertices_obj": 3000,
+      "uvs_obj": 5079,
+      "triangles_obj": 5504,
+      "triangles_glb": 5140,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 359080,
+      "glb_bytes": 2320908,
+      "glb_sha256": "14b53061f1a77678e83769c38b6f2da49c4fdefe252ff7dc028d7e2050356ee9"
+    },
+    {
+      "name": "WarChariot_Elite",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/WarChariot_Elite.obj",
+      "source_obj_sha256": "36590447e170423dd45270f7b68b4fbbe94930e4866370c6267948a8de56d291",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/WarChariot_Elite.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/WarChariot_Elite.glb",
+      "vertices_obj": 4284,
+      "uvs_obj": 7623,
+      "triangles_obj": 7804,
+      "triangles_glb": 7262,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 525077,
+      "glb_bytes": 2456256,
+      "glb_sha256": "72e6a8eaf4d3a8aadd37e8d33394452bb7c8e9078fbf4b66f3148ff129e91091"
+    },
+    {
+      "name": "WarChariot_Recruit",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/WarChariot_Recruit.obj",
+      "source_obj_sha256": "3ff7c9dd7582025256e1f76d717e1e70edf841492dc9afac80d5d861a29c69ba",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/WarChariot_Recruit.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/WarChariot_Recruit.glb",
+      "vertices_obj": 4156,
+      "uvs_obj": 7375,
+      "triangles_obj": 7584,
+      "triangles_glb": 7066,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 508847,
+      "glb_bytes": 2442584,
+      "glb_sha256": "a176e8e2eb8f448de159d8b0e16d2bb489650909323db64b18ffd5492d62d0f9"
+    },
+    {
+      "name": "WarChariot_Veteran",
+      "category": "characters",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Characters/WarChariot_Veteran.obj",
+      "source_obj_sha256": "347d27735ab7db4d45c9c49441e210e3df21367dde3781ead8f4b84aca06a069",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Characters/WarChariot_Veteran.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/characters/WarChariot_Veteran.glb",
+      "vertices_obj": 4156,
+      "uvs_obj": 7375,
+      "triangles_obj": 7584,
+      "triangles_glb": 7066,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 508862,
+      "glb_bytes": 2442568,
+      "glb_sha256": "ed0e09938d4de3a343df4345f60ba3d35d680625c2e78ee8ffd3fcacca370340"
+    },
+    {
+      "name": "ChariotryCamp",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/ChariotryCamp.obj",
+      "source_obj_sha256": "58be5aafa1e96a62345d009517d27ec70682e95860e7b7c9f699ffd2ba43f5e9",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/ChariotryCamp.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/ChariotryCamp.glb",
+      "vertices_obj": 3796,
+      "uvs_obj": 7920,
+      "triangles_obj": 7196,
+      "triangles_glb": 7044,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 496771,
+      "glb_bytes": 2494908,
+      "glb_sha256": "da1fab396dd980f36cde3f3ee3dcb09087cd6c19b8e611bba7290b9f2a3a70de"
+    },
+    {
+      "name": "CityWall",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/CityWall.obj",
+      "source_obj_sha256": "2cf43ae362edcd817c0f4b31a5c1433355b873635df02090474e4a89e0129012",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/CityWall.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/CityWall.glb",
+      "vertices_obj": 3472,
+      "uvs_obj": 7214,
+      "triangles_obj": 6584,
+      "triangles_glb": 6360,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 452305,
+      "glb_bytes": 1854756,
+      "glb_sha256": "c90076c6d9f4eb628373eb2d0f90ce7a8cf7736a2a31c3d235e1b41ae6936578"
+    },
+    {
+      "name": "GrainSilos",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/GrainSilos.obj",
+      "source_obj_sha256": "751fccc90c85ca8db657b79861f0d6322e727870959dab8488efdc307ae54c9f",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/GrainSilos.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/GrainSilos.glb",
+      "vertices_obj": 6276,
+      "uvs_obj": 12338,
+      "triangles_obj": 11848,
+      "triangles_glb": 11392,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 814065,
+      "glb_bytes": 2403184,
+      "glb_sha256": "f63fd0eff420e97916aa0b4250d3d7fd3d60fc34dfa049604f0ca2504414dc92"
+    },
+    {
+      "name": "HouseOfHealing",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/HouseOfHealing.obj",
+      "source_obj_sha256": "b96899bb876dae18e4fac82d3d5656aaf9d9ab6bca6c38052749771d06f64de6",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/HouseOfHealing.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/HouseOfHealing.glb",
+      "vertices_obj": 3816,
+      "uvs_obj": 7998,
+      "triangles_obj": 7220,
+      "triangles_glb": 7004,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 500361,
+      "glb_bytes": 2952096,
+      "glb_sha256": "c79a670bb82c48ec2b1e99bb4aa8e4d272f61e01f4bec693bda7b82a4aa6063f"
+    },
+    {
+      "name": "HouseOfInscriptions",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/HouseOfInscriptions.obj",
+      "source_obj_sha256": "4718bfcb4582e189d1b54ae38c66330dd6d39bc6e1fe73dc857727eba26098f2",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/HouseOfInscriptions.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/HouseOfInscriptions.glb",
+      "vertices_obj": 4346,
+      "uvs_obj": 9450,
+      "triangles_obj": 8288,
+      "triangles_glb": 8260,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 580905,
+      "glb_bytes": 2593416,
+      "glb_sha256": "744c2fb51da51699f15fd1d2a8a419e7021c3994666c36ade715a31924df3948"
+    },
+    {
+      "name": "BronzeIcon",
+      "category": "icons",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Icons/BronzeIcon.obj",
+      "source_obj_sha256": "584ca9d041a84182ac41202972aa86e26eed413ae01f60d73c74ecf1f4eb6fc8",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Icons/BronzeIcon.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/icons/BronzeIcon.glb",
+      "vertices_obj": 124,
+      "uvs_obj": 234,
+      "triangles_obj": 216,
+      "triangles_glb": 192,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 13424,
+      "glb_bytes": 669928,
+      "glb_sha256": "4e14027c33035066f775d5a36965f72774dc8db75701cf68534119e0bc5ed3b5"
+    },
+    {
+      "name": "GrainIcon",
+      "category": "icons",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Icons/GrainIcon.obj",
+      "source_obj_sha256": "be2513ea7d63050e4f7667a803a21f211d76beecfc79332f1f57cdd45d1ab6e5",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Icons/GrainIcon.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/icons/GrainIcon.glb",
+      "vertices_obj": 1724,
+      "uvs_obj": 3392,
+      "triangles_obj": 2972,
+      "triangles_glb": 2556,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 208382,
+      "glb_bytes": 1424072,
+      "glb_sha256": "ad4a23280f20c067f048571ef3c76d33c0b2246e4b40860bd87d4544c1ce76e9"
+    },
+    {
+      "name": "LapisIcon",
+      "category": "icons",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Icons/LapisIcon.obj",
+      "source_obj_sha256": "7f0191627cbf180efa05b7b3637f69968fff73e32a75498504c26669e89a6a0e",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Icons/LapisIcon.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/icons/LapisIcon.glb",
+      "vertices_obj": 448,
+      "uvs_obj": 1036,
+      "triangles_obj": 756,
+      "triangles_glb": 644,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 53853,
+      "glb_bytes": 1030520,
+      "glb_sha256": "aae50bf3d136d023995a263e8de639824d163146831b033dedc41b5dd91b1a92"
+    },
+    {
+      "name": "PalmWoodIcon",
+      "category": "icons",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Icons/PalmWoodIcon.obj",
+      "source_obj_sha256": "d5877b3261f1e330d85b3c98519b1f6c4dfe70b165faadd96f4257cc386c00c7",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Icons/PalmWoodIcon.mtl",
+      "source_mtl_sha256": "4517a00bd1603e7d0ddcc4400c290e48deba60a990e94e11877d86b27c3f4ecc",
+      "glb": "ArtExports/GLB/icons/PalmWoodIcon.glb",
+      "vertices_obj": 370,
+      "uvs_obj": 830,
+      "triangles_obj": 684,
+      "triangles_glb": 682,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 45080,
+      "glb_bytes": 1560612,
+      "glb_sha256": "981bc44072c60e20190295ab18ac436a2fb008af765278028bfe071f20f2716f"
+    },
+    {
+      "name": "NomarchCourt",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/NomarchCourt.obj",
+      "source_obj_sha256": "fe9015a556075c90ce70f8cb6dafd8e0247a56b0ade692c3746bf5a38cf82dee",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/NomarchCourt.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/NomarchCourt.glb",
+      "vertices_obj": 4340,
+      "uvs_obj": 9072,
+      "triangles_obj": 8268,
+      "triangles_glb": 8132,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 569024,
+      "glb_bytes": 2240484,
+      "glb_sha256": "699c0b27997de144072c8e105bdf03073553c99b3075e27f39d9a8c8b84147a6"
+    },
+    {
+      "name": "PalmGroves",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/PalmGroves.obj",
+      "source_obj_sha256": "7d18a53ef583be5026569d4eb81567bc9543f953098ffefdf2c59876a46a3474",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/PalmGroves.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/PalmGroves.glb",
+      "vertices_obj": 3036,
+      "uvs_obj": 6368,
+      "triangles_obj": 5824,
+      "triangles_glb": 5776,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 398008,
+      "glb_bytes": 2546628,
+      "glb_sha256": "5601c860ce04872c5948054bf02fe4ced1257b4580a35e2c1bbe739f4cd4e0c7"
+    },
+    {
+      "name": "RoyalOfferingHall",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/RoyalOfferingHall.obj",
+      "source_obj_sha256": "97c7002de39c49a45e188ce0773cf921fd26f2adb4270e88d0c25c52a369e7ab",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/RoyalOfferingHall.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/RoyalOfferingHall.glb",
+      "vertices_obj": 14668,
+      "uvs_obj": 33106,
+      "triangles_obj": 26108,
+      "triangles_glb": 25428,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 2032503,
+      "glb_bytes": 4333464,
+      "glb_sha256": "5dd48b6b60630846cfac70ded2573c99bd60beb02759cf0cf04a2cf5f46eec8a"
+    },
+    {
+      "name": "WarCouncil",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/WarCouncil.obj",
+      "source_obj_sha256": "72398cde0a537e37afc3465bf996478e9a2cafe274029ba3795f9f9af9e15344",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/WarCouncil.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/WarCouncil.glb",
+      "vertices_obj": 3704,
+      "uvs_obj": 7912,
+      "triangles_obj": 7056,
+      "triangles_glb": 7008,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 487676,
+      "glb_bytes": 2505180,
+      "glb_sha256": "d7758f693d122b78a3c979981183ef95f38dc69a51abd9c1be915bb77b3aee2a"
+    },
+    {
+      "name": "Watchtower",
+      "category": "buildings",
+      "source_obj": "Assets/Resources/NileWorld/Buildings/Watchtower.obj",
+      "source_obj_sha256": "7c5931fc7c25ed2a5306be839fffd5de8abeb7a3ce50a4d127d09edcac2045f2",
+      "source_mtl": "Assets/Resources/NileWorld/Buildings/Watchtower.mtl",
+      "source_mtl_sha256": "a859975a3d8c1b4e676160ca1543cb39c8564ffcea7d4a37d8e1cb5408d8c0ac",
+      "glb": "ArtExports/GLB/buildings/Watchtower.glb",
+      "vertices_obj": 2982,
+      "uvs_obj": 6234,
+      "triangles_obj": 5700,
+      "triangles_glb": 5624,
+      "materials": [
+        "Sandstone",
+        "SandstoneLight",
+        "SandstoneShade",
+        "Lapis",
+        "LapisLight",
+        "Gold",
+        "GoldBright",
+        "Bronze",
+        "Basalt",
+        "Obsidian",
+        "Linen",
+        "RedLinen",
+        "Water",
+        "Lotus"
+      ],
+      "texture_maps": [
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Albedo.png",
+          "sha256": "85933557b1cc6a3575d36f24cde0b6897c94c6d8299967bfc5e838bdcb049e95"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Lapis_Normal.png",
+          "sha256": "47362439f2dece282e59685a9fb136fc191f4e1cca7764596fe571d5a12e5c77"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Albedo.png",
+          "sha256": "33ad5487d8076dca8a4dba862691a741530cf8951f40842a556193d2985066e7"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Linen_Normal.png",
+          "sha256": "c98db54475f825c99bf49ca069ad0480d821395ed9c15f5a93341338301db293"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Albedo.png",
+          "sha256": "c3aaecf4a54054443cfbadce4da9f30ba928f0aa5925ded9c08c31a1868562d3"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Metal_Normal.png",
+          "sha256": "1a2252666cdf2371d002d035535469d2fab1658b3864be543e9ad5d79373b27a"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Albedo.png",
+          "sha256": "bedf24cccbefe1efedc9b1c9d2fb53673ff66eb37c5b248ca4785b77eca68196"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Sandstone_Normal.png",
+          "sha256": "4963a1d4224e0f3ef10435449154bc6ffecf634c4ca9a57bc9bb10db3f83f174"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Albedo.png",
+          "sha256": "c7357fa16bab99856d8f8fec91808681254873650d879cfa3f9d631dc2cdff2c"
+        },
+        {
+          "path": "Assets/Resources/NileWorld/Buildings/Textures/Water_Normal.png",
+          "sha256": "85e2dd07089692a3e8d96f72814b200c6b0ba0978462b392c4ee23349a8f082f"
+        }
+      ],
+      "obj_bytes": 389307,
+      "glb_bytes": 1807704,
+      "glb_sha256": "83fd1616bf244310eeafbcff95b9c7d93d7ae860e68340e3d42f56fcbe344b1b"
+    }
+  ],
+  "categories": {
+    "buildings": {
+      "count": 14,
+      "triangles_obj": 126372,
+      "triangles_glb": 123264
+    },
+    "characters": {
+      "count": 29,
+      "triangles_obj": 168348,
+      "triangles_glb": 156790
+    },
+    "icons": {
+      "count": 4,
+      "triangles_obj": 4628,
+      "triangles_glb": 4074
+    }
+  },
+  "ui_png": [
+    {
+      "name": "GameWindowPanel",
+      "path": "Assets/Resources/NileWorld/UI/GameWindowPanel.png",
+      "width": 1024,
+      "height": 768,
+      "mode": "RGBA",
+      "bytes": 9186,
+      "sha256": "91c2bade531c794cfe9af00461893d900848633ae3784369e8ffa6725728e997"
+    },
+    {
+      "name": "GuardiansOfTheNileLogo",
+      "path": "Assets/Resources/NileWorld/UI/GuardiansOfTheNileLogo.png",
+      "width": 1200,
+      "height": 560,
+      "mode": "RGBA",
+      "bytes": 84489,
+      "sha256": "108be08fd6334764be0ef8a48c503e5bd63be5a80d9b866fc2156ba250f6c47f"
+    },
+    {
+      "name": "HeroCardFrameA",
+      "path": "Assets/Resources/NileWorld/UI/HeroCardFrameA.png",
+      "width": 512,
+      "height": 720,
+      "mode": "RGBA",
+      "bytes": 7377,
+      "sha256": "c0e0e0013eadf6774639465a425330ad4472bf99af944ec6c3e2c6933d1d4ae2"
+    },
+    {
+      "name": "HeroCardFrameB",
+      "path": "Assets/Resources/NileWorld/UI/HeroCardFrameB.png",
+      "width": 512,
+      "height": 720,
+      "mode": "RGBA",
+      "bytes": 7376,
+      "sha256": "87b61acd96ab45e1a1816bb0ae3708e6be9f2974d7abf511a93545fa8855a8a5"
+    },
+    {
+      "name": "HeroCardFrameS",
+      "path": "Assets/Resources/NileWorld/UI/HeroCardFrameS.png",
+      "width": 512,
+      "height": 720,
+      "mode": "RGBA",
+      "bytes": 7368,
+      "sha256": "a2117c956fb13d2e0e79520d3f53882f84f79f769dc4c747cc7a906d37e5bc39"
+    },
+    {
+      "name": "PrimaryButton",
+      "path": "Assets/Resources/NileWorld/UI/PrimaryButton.png",
+      "width": 768,
+      "height": 224,
+      "mode": "RGBA",
+      "bytes": 10292,
+      "sha256": "ce16fc3596a151d5c698ca9fe7fdec5329f92fa4a42e08faa0e2b37a4bcb2884"
+    },
+    {
+      "name": "Resource_Bronze",
+      "path": "Assets/Resources/NileWorld/UI/Resource_Bronze.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 58673,
+      "sha256": "e318569721a23cfdabce0613522182e2a29770911f992aac068863de266832fa"
+    },
+    {
+      "name": "Resource_Grain",
+      "path": "Assets/Resources/NileWorld/UI/Resource_Grain.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 92076,
+      "sha256": "fd7f7b1b487c9e31f5963fab57a3f77800dc0579dc052c2b92a3cfd1bb9f609a"
+    },
+    {
+      "name": "Resource_Lapis",
+      "path": "Assets/Resources/NileWorld/UI/Resource_Lapis.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 88340,
+      "sha256": "342bbdc0573bf9b423e7965195ef29bc11cde7263bb18bb375a7c116d7e453ea"
+    },
+    {
+      "name": "Resource_PalmWood",
+      "path": "Assets/Resources/NileWorld/UI/Resource_PalmWood.png",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "bytes": 116216,
+      "sha256": "9bde47e781e270df809e393a07fcae5eed5d167a8c057d5cdd8c022c5b34482c"
+    }
+  ],
+  "totals": {
+    "model_count": 47,
+    "triangle_count_obj": 299348,
+    "triangle_count_glb": 284128,
+    "glb_bytes": 101662524,
+    "ui_png_count": 10
+  }
+}

@@ -1,0 +1,111 @@
+newmtl Sandstone
+Kd 0.6800 0.5000 0.3000
+Ka 0.1904 0.1400 0.0840
+Ks 0.080 0.080 0.080
+Ns 10
+map_Kd ../Textures/Sandstone_Albedo.png
+map_Bump -bm 0.22 ../Textures/Sandstone_Normal.png
+
+newmtl SandstoneLight
+Kd 0.8300 0.6800 0.4500
+Ka 0.2324 0.1904 0.1260
+Ks 0.120 0.120 0.120
+Ns 15
+map_Kd ../Textures/Sandstone_Albedo.png
+map_Bump -bm 0.22 ../Textures/Sandstone_Normal.png
+
+newmtl SandstoneShade
+Kd 0.4000 0.2900 0.1800
+Ka 0.1120 0.0812 0.0504
+Ks 0.080 0.080 0.080
+Ns 10
+map_Kd ../Textures/Sandstone_Albedo.png
+map_Bump -bm 0.22 ../Textures/Sandstone_Normal.png
+
+newmtl Lapis
+Kd 0.0350 0.1600 0.3200
+Ka 0.0098 0.0448 0.0896
+Ks 0.360 0.360 0.360
+Ns 46
+map_Kd ../Textures/Lapis_Albedo.png
+map_Bump -bm 0.22 ../Textures/Lapis_Normal.png
+
+newmtl LapisLight
+Kd 0.1000 0.3500 0.5500
+Ka 0.0280 0.0980 0.1540
+Ks 0.320 0.320 0.320
+Ns 40
+map_Kd ../Textures/Lapis_Albedo.png
+map_Bump -bm 0.22 ../Textures/Lapis_Normal.png
+
+newmtl Gold
+Kd 0.8800 0.5500 0.1100
+Ka 0.2464 0.1540 0.0308
+Ks 0.680 0.680 0.680
+Ns 87
+map_Kd ../Textures/Metal_Albedo.png
+map_Bump -bm 0.22 ../Textures/Metal_Normal.png
+
+newmtl GoldBright
+Kd 1.0000 0.7700 0.2800
+Ka 0.2800 0.2156 0.0784
+Ks 0.820 0.820 0.820
+Ns 104
+map_Kd ../Textures/Metal_Albedo.png
+map_Bump -bm 0.22 ../Textures/Metal_Normal.png
+
+newmtl Bronze
+Kd 0.4000 0.2100 0.0750
+Ka 0.1120 0.0588 0.0210
+Ks 0.480 0.480 0.480
+Ns 61
+map_Kd ../Textures/Metal_Albedo.png
+map_Bump -bm 0.22 ../Textures/Metal_Normal.png
+
+newmtl Basalt
+Kd 0.1050 0.1050 0.0950
+Ka 0.0294 0.0294 0.0266
+Ks 0.180 0.180 0.180
+Ns 23
+map_Kd ../Textures/Sandstone_Albedo.png
+map_Bump -bm 0.22 ../Textures/Sandstone_Normal.png
+
+newmtl Obsidian
+Kd 0.0350 0.0450 0.0550
+Ka 0.0098 0.0126 0.0154
+Ks 0.420 0.420 0.420
+Ns 53
+map_Kd ../Textures/Sandstone_Albedo.png
+map_Bump -bm 0.22 ../Textures/Sandstone_Normal.png
+
+newmtl Linen
+Kd 0.9100 0.8200 0.6400
+Ka 0.2548 0.2296 0.1792
+Ks 0.120 0.120 0.120
+Ns 15
+map_Kd ../Textures/Linen_Albedo.png
+map_Bump -bm 0.22 ../Textures/Linen_Normal.png
+
+newmtl RedLinen
+Kd 0.5600 0.0750 0.0550
+Ka 0.1568 0.0210 0.0154
+Ks 0.180 0.180 0.180
+Ns 23
+map_Kd ../Textures/Linen_Albedo.png
+map_Bump -bm 0.22 ../Textures/Linen_Normal.png
+
+newmtl Water
+Kd 0.0200 0.3800 0.5200
+Ka 0.0056 0.1064 0.1456
+Ks 0.680 0.680 0.680
+Ns 87
+map_Kd ../Textures/Water_Albedo.png
+map_Bump -bm 0.22 ../Textures/Water_Normal.png
+
+newmtl Lotus
+Kd 0.1400 0.5800 0.6000
+Ka 0.0392 0.1624 0.1680
+Ks 0.420 0.420 0.420
+Ns 53
+map_Kd ../Textures/Water_Albedo.png
+map_Bump -bm 0.22 ../Textures/Water_Normal.png
