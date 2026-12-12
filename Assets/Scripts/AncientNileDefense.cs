@@ -11,18 +11,19 @@ public sealed class AncientNileDefense : MonoBehaviour
     private readonly Color sandstone = new Color(0.76f, 0.58f, 0.34f);
     private readonly Color darkStone = new Color(0.31f, 0.25f, 0.18f);
     private int wave;
-    private int gold = 120;
-    private int stone = 80;
-    private int templeLevel = 1;
-    private int archerLevel = 1;
     private int templeHealth = 100;
     private int templeMaxHealth = 100;
-    private float archerDamage = 18f;
     private float archerCooldown;
     private bool waveActive;
     private bool gameOver;
+    private int templeBreachesThisWave;
+    private int lastHallLevel = 1;
+    private bool metaStateInitialized;
+    private Nile.GameSaveData observedSaveState;
     private Transform temple;
     private Transform archerTower;
+    private Nile.GameRuntime gameRuntime;
+    private Nile.CombatSnapshot combatSnapshot;
     private bool usingAssetEnvironment;
     [SerializeField] private GameObject palacePrefab;
     [SerializeField] private GameObject fortressGatePrefab;
@@ -47,6 +48,16 @@ public sealed class AncientNileDefense : MonoBehaviour
 
     private void Start()
     {
+        gameRuntime = Nile.GameRuntime.Instance;
+        if (gameRuntime != null && gameRuntime.State != null)
+        {
+            observedSaveState = gameRuntime.State;
+            wave = Mathf.Max(0, gameRuntime.State.raidNumber);
+            lastHallLevel = Mathf.Max(1, gameRuntime.BuildingLevel(Nile.BuildingType.OfferingHall));
+            templeMaxHealth = Nile.CombatBalance.TempleBaseHealth + (lastHallLevel - 1) * Nile.CombatBalance.TempleHealthPerHallLevel;
+            templeHealth = templeMaxHealth;
+            metaStateInitialized = true;
+        }
         BuildScene();
         ConfigureCamera();
         // Let the player inspect and manage the city before launching the first raid.
@@ -54,16 +65,53 @@ public sealed class AncientNileDefense : MonoBehaviour
 
     private void Update()
     {
-        if (gameOver) return;
-        archerCooldown -= Time.deltaTime;
-        if (archerCooldown <= 0f)
+        if (gameRuntime == null) gameRuntime = Nile.GameRuntime.Instance;
+        if (gameRuntime != null && gameRuntime.State != null)
         {
-            AncientEnemy target = FindNearestEnemy();
-            if (target != null)
+            if (gameRuntime.State != observedSaveState)
             {
-                target.TakeDamage(archerDamage);
-                archerCooldown = Mathf.Max(0.28f, 1.15f - (archerLevel - 1) * 0.08f);
-                Debug.DrawLine(archerTower.position + Vector3.up, target.transform.position, new Color(1f, 0.78f, 0.25f), 0.18f);
+                observedSaveState = gameRuntime.State;
+                metaStateInitialized = false;
+            }
+            if (!metaStateInitialized)
+            {
+                wave = Mathf.Max(wave, gameRuntime.State.raidNumber);
+                lastHallLevel = Mathf.Max(1, gameRuntime.BuildingLevel(Nile.BuildingType.OfferingHall));
+                templeMaxHealth = Nile.CombatBalance.TempleBaseHealth + (lastHallLevel - 1) * Nile.CombatBalance.TempleHealthPerHallLevel;
+                templeHealth = templeMaxHealth;
+                metaStateInitialized = true;
+            }
+            int hallLevel = Mathf.Max(1, gameRuntime.BuildingLevel(Nile.BuildingType.OfferingHall));
+            if (hallLevel > lastHallLevel)
+            {
+                int healthIncrease = (hallLevel - lastHallLevel) * Nile.CombatBalance.TempleHealthPerHallLevel;
+                templeMaxHealth = Nile.CombatBalance.TempleBaseHealth + (hallLevel - 1) * Nile.CombatBalance.TempleHealthPerHallLevel;
+                templeHealth = Mathf.Min(templeMaxHealth, templeHealth + healthIncrease);
+            }
+            else if (hallLevel < lastHallLevel)
+            {
+                templeMaxHealth = Nile.CombatBalance.TempleBaseHealth + (hallLevel - 1) * Nile.CombatBalance.TempleHealthPerHallLevel;
+                templeHealth = Mathf.Min(templeHealth, templeMaxHealth);
+            }
+            lastHallLevel = hallLevel;
+        }
+        if (!gameOver)
+        {
+            archerCooldown -= Time.deltaTime;
+            if (archerCooldown <= 0f)
+            {
+                AncientEnemy target = FindNearestEnemy();
+                if (target != null)
+                {
+                    if (combatSnapshot == null) combatSnapshot = Nile.CombatBridge.BuildSnapshot(gameRuntime == null ? null : gameRuntime.State);
+                    int towerLevel = combatSnapshot == null ? 0 : combatSnapshot.watchtowerLevel;
+                    float towerDamage = Nile.CombatBalance.TowerBaseDamage * Mathf.Pow(1f + Nile.CombatBalance.TowerDamageGrowthPerLevel, Mathf.Max(0, towerLevel - 1));
+                    float armyVolley = combatSnapshot == null ? 0f : Mathf.Min(Nile.CombatBalance.MaximumArmyVolleyDamage, (float)(combatSnapshot.armyAttack / Nile.CombatBalance.ArmyAttackPerVolleyDamage));
+                    float heroMultiplier = combatSnapshot == null ? 1f : (float)combatSnapshot.towerDamageMultiplier;
+                    target.TakeDamage(towerDamage * heroMultiplier + armyVolley);
+                    archerCooldown = Mathf.Max(Nile.CombatBalance.TowerMinimumCooldown, Nile.CombatBalance.TowerBaseCooldown - Mathf.Max(0, towerLevel - 1) * Nile.CombatBalance.TowerCooldownReductionPerLevel);
+                    Debug.DrawLine(archerTower.position + Vector3.up, target.transform.position, new Color(1f, 0.78f, 0.25f), 0.18f);
+                }
             }
         }
 
@@ -71,9 +119,30 @@ public sealed class AncientNileDefense : MonoBehaviour
         if (waveActive && enemies.Count == 0)
         {
             waveActive = false;
-            gold += 35 + wave * 5;
-            stone += 20 + wave * 3;
+            ResolveWaveOutcome();
         }
+    }
+
+    private void ResolveWaveOutcome()
+    {
+        if (gameRuntime != null && combatSnapshot != null && templeBreachesThisWave > 0)
+        {
+            double defenceBuffer = combatSnapshot.armyDefence / (combatSnapshot.armyDefence + Nile.CombatBalance.ArmyDefenceAttritionBuffer);
+            double woundedFraction = System.Math.Min(Nile.CombatBalance.MaximumWoundedFractionPerWave, templeBreachesThisWave * Nile.CombatBalance.WoundsPerBreach * (1.0 - defenceBuffer));
+            for (int i = 0; i < combatSnapshot.troops.Count; i++)
+            {
+                Nile.CombatTroopStack stack = combatSnapshot.troops[i];
+                long wounded = (long)(stack.count * woundedFraction);
+                if (wounded > 0) gameRuntime.ApplyCombatWounds(stack.type, wounded);
+            }
+        }
+        if (!gameOver && gameRuntime != null)
+        {
+            gameRuntime.Collect(Nile.ResourceType.Grain, Nile.CombatBalance.WaveBaseGrainReward + wave * Nile.CombatBalance.WaveGrainPerWave);
+            gameRuntime.Collect(Nile.ResourceType.PalmWood, Nile.CombatBalance.WaveBasePalmWoodReward + wave * Nile.CombatBalance.WavePalmWoodPerWave);
+            if (wave % Nile.CombatBalance.BronzeRewardInterval == 0) gameRuntime.Collect(Nile.ResourceType.Bronze, Nile.CombatBalance.BronzeBaseWaveReward + wave / Nile.CombatBalance.BronzeRewardInterval);
+        }
+        templeBreachesThisWave = 0;
     }
 
     private void BuildScene()
@@ -395,17 +464,36 @@ public sealed class AncientNileDefense : MonoBehaviour
     private void StartWave()
     {
         if (waveActive || gameOver) return;
+        if (gameRuntime == null) gameRuntime = Nile.GameRuntime.Instance;
         wave++;
+        if (gameRuntime != null && gameRuntime.State != null)
+        {
+            gameRuntime.State.raidNumber = wave;
+            gameRuntime.SaveGame();
+            combatSnapshot = Nile.CombatBridge.BuildSnapshot(gameRuntime.State);
+        }
+        else combatSnapshot = Nile.CombatBridge.BuildSnapshot(null);
+        templeBreachesThisWave = 0;
         waveActive = true;
-        int count = 3 + wave * 2;
+        int count = Nile.CombatBalance.BaseEnemyCount + wave * Nile.CombatBalance.EnemiesPerWave;
+        bool bossWave = wave % Nile.CombatBalance.BossWaveInterval == 0;
         for (int i = 0; i < count; i++)
         {
+            bool boss = bossWave && i == count - 1;
             float x = Random.Range(-5.2f, 5.2f);
-            GameObject creature = new GameObject("Mummified raider");
+            GameObject creature = new GameObject(boss ? "Cursed Pharaoh" : "Mummified raider");
             creature.transform.position = new Vector3(x, 0f, 12f + i * 1.4f);
             CreateEnemyFigure(creature.transform, i % 2 == 0);
+            if (boss)
+            {
+                CreatePart(creature.transform, "Cursed Pharaoh gold mask", PrimitiveType.Cube,
+                    new Vector3(0f, 2.02f, 0.34f), new Vector3(0.78f, 0.48f, 0.20f), new Color(0.88f, 0.62f, 0.19f));
+                CreatePart(creature.transform, "Cursed Pharaoh lapis crown", PrimitiveType.Cube,
+                    new Vector3(0f, 2.42f, 0.03f), new Vector3(1.05f, 0.22f, 0.72f), new Color(0.08f, 0.26f, 0.48f));
+            }
+            if (boss) creature.transform.localScale = Vector3.one * Nile.CombatBalance.BossVisualScale;
             AncientEnemy enemy = creature.AddComponent<AncientEnemy>();
-            enemy.Initialize(this, temple, 42f + wave * 13f, 1.5f + wave * 0.08f, 7 + wave);
+            enemy.Initialize(this, temple, (Nile.CombatBalance.BaseEnemyHealth + wave * Nile.CombatBalance.EnemyHealthPerWave) * (boss ? Nile.CombatBalance.BossHealthMultiplier : 1f), (Nile.CombatBalance.BaseEnemySpeed + wave * Nile.CombatBalance.EnemySpeedPerWave) * (boss ? Nile.CombatBalance.BossSpeedMultiplier : 1f), (Nile.CombatBalance.BaseEnemyResourceReward + wave) * (boss ? Nile.CombatBalance.BossResourceRewardMultiplier : 1), boss ? Nile.CombatBalance.BossBreachDamage : Nile.CombatBalance.BaseBreachDamage);
             enemies.Add(enemy);
         }
     }
@@ -447,37 +535,35 @@ public sealed class AncientNileDefense : MonoBehaviour
     public void EnemyReachedTemple(AncientEnemy enemy, int damage)
     {
         if (gameOver) return;
-        templeHealth = Mathf.Max(0, templeHealth - damage);
+        templeBreachesThisWave++;
+        double reduction = combatSnapshot == null ? 0.0 : combatSnapshot.wallDamageReduction;
+        int actualDamage = Mathf.Max(1, Mathf.CeilToInt(damage * (1f - (float)reduction)));
+        templeHealth = Mathf.Max(0, templeHealth - actualDamage);
         if (templeHealth == 0) gameOver = true;
         if (enemy != null) enemies.Remove(enemy);
     }
 
     public void EnemyDefeated(AncientEnemy enemy, int reward)
     {
-        gold += reward;
-        stone += Mathf.Max(1, reward / 2);
+        if (gameRuntime == null) gameRuntime = Nile.GameRuntime.Instance;
+        if (gameRuntime != null)
+        {
+            gameRuntime.Collect(Nile.ResourceType.Grain, reward);
+            gameRuntime.Collect(Nile.ResourceType.PalmWood, Mathf.Max(1, reward / 2));
+        }
         enemies.Remove(enemy);
     }
 
     private void UpgradeArchers()
     {
-        int goldCost = 55 + archerLevel * 25;
-        int stoneCost = 25 + archerLevel * 15;
-        if (gold < goldCost || stone < stoneCost) return;
-        gold -= goldCost; stone -= stoneCost; archerLevel++;
-        archerDamage += 9f;
-        archerTower.localScale += new Vector3(0.12f, 0.12f, 0.12f);
+        if (gameRuntime == null) gameRuntime = Nile.GameRuntime.Instance;
+        if (gameRuntime != null) gameRuntime.TryStartUpgrade(Nile.BuildingType.ArchersCamp);
     }
 
     private void UpgradeTemple()
     {
-        int goldCost = 45 + templeLevel * 20;
-        int stoneCost = 35 + templeLevel * 20;
-        if (gold < goldCost || stone < stoneCost) return;
-        gold -= goldCost; stone -= stoneCost; templeLevel++;
-        templeMaxHealth += 25;
-        templeHealth = Mathf.Min(templeMaxHealth, templeHealth + 25);
-        temple.localScale += new Vector3(0.12f, 0.18f, 0.12f);
+        if (gameRuntime == null) gameRuntime = Nile.GameRuntime.Instance;
+        if (gameRuntime != null) gameRuntime.TryStartUpgrade(Nile.BuildingType.OfferingHall);
     }
 
     private void OnGUI()
@@ -485,9 +571,15 @@ public sealed class AncientNileDefense : MonoBehaviour
         EnsureStyles();
         GUI.Box(new Rect(16, 16, 370, 142), GUIContent.none, panelStyle);
         GUI.Label(new Rect(30, 22, 340, 34), Nile.L.Get("game.title"), titleStyle);
-        GUI.Label(new Rect(30, 60, 340, 25), Nile.L.Get("hud.gold") + "  " + gold + "     " + Nile.L.Get("hud.stone") + "  " + stone, textStyle);
+        string resources = gameRuntime == null || gameRuntime.Wallet == null
+            ? Nile.L.Get("hud.ready")
+            : Nile.L.Get("res.food.short") + " " + Nile.L.N(gameRuntime.Wallet.Get(Nile.ResourceType.Grain)) + "   " +
+              Nile.L.Get("res.wood.short") + " " + Nile.L.N(gameRuntime.Wallet.Get(Nile.ResourceType.PalmWood));
+        GUI.Label(new Rect(30, 60, 340, 25), resources, textStyle);
         GUI.Label(new Rect(30, 88, 340, 25), Nile.L.Get("hud.wave") + "  " + Mathf.Max(1, wave) + "   •   " + Nile.L.Get(waveActive ? "hud.raidActive" : "hud.ready"), textStyle);
-        GUI.Label(new Rect(30, 116, 340, 25), Nile.L.Get("hud.palace") + "  " + templeHealth + " / " + templeMaxHealth + "     " + Nile.L.Get("hud.guard") + "  LV " + archerLevel, textStyle);
+        int archerCampLevel = gameRuntime == null ? 0 : gameRuntime.BuildingLevel(Nile.BuildingType.ArchersCamp);
+        GUI.Label(new Rect(30, 116, 340, 25), Nile.L.Get("hud.palace") + "  " + templeHealth + " / " + templeMaxHealth +
+            "     " + Nile.L.Get("hud.guard") + "  LV " + archerCampLevel, textStyle);
 
         float y = Screen.height - 64f;
         float margin = 18f;
@@ -537,16 +629,18 @@ public sealed class AncientEnemy : MonoBehaviour
     private float health;
     private float speed;
     private int reward;
+    private int breachDamage = Nile.CombatBalance.BaseBreachDamage;
     private float attackTimer;
     private bool attacking;
 
-    public void Initialize(AncientNileDefense owner, Transform destination, float hitPoints, float moveSpeed, int goldReward)
+    public void Initialize(AncientNileDefense owner, Transform destination, float hitPoints, float moveSpeed, int resourceReward, int templeDamage = 8)
     {
         game = owner;
         target = destination;
         health = hitPoints;
         speed = moveSpeed;
-        reward = goldReward;
+        reward = resourceReward;
+        breachDamage = Mathf.Max(1, templeDamage);
     }
 
     private void Update()
@@ -565,7 +659,7 @@ public sealed class AncientEnemy : MonoBehaviour
         if (attackTimer <= 0f)
         {
             attackTimer = 1.25f;
-            game.EnemyReachedTemple(this, 8);
+            game.EnemyReachedTemple(this, breachDamage);
             Destroy(gameObject);
         }
     }

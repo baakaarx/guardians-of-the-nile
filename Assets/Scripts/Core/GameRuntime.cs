@@ -186,6 +186,19 @@ namespace Nile
 
         public long TroopCount(TroopType type) { TroopSave row = FindTroop(type); return row == null ? 0 : row.count; }
         public long WoundedCount(TroopType type) { TroopSave row = FindTroop(type); return row == null ? 0 : row.wounded; }
+
+        /// <summary>Moves living troops into the wounded pool after a combat result and persists the change.</summary>
+        public long ApplyCombatWounds(TroopType type, long requested)
+        {
+            TroopSave troop = FindTroop(type);
+            if (State == null || troop == null || requested <= 0 || troop.count <= 0) return 0;
+            long wounded = Math.Min(troop.count, requested);
+            troop.count -= wounded;
+            troop.wounded = wounded > long.MaxValue - Math.Max(0, troop.wounded) ? long.MaxValue : Math.Max(0, troop.wounded) + wounded;
+            Changed();
+            SaveGame();
+            return wounded;
+        }
         public int ResearchLevel(string id) { ResearchSave row = FindResearch(id); return row == null ? 0 : row.level; }
 
         public bool RecruitHero(string id)
